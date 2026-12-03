@@ -1,0 +1,3460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly exercise book, calm for adults, playful for kids
+   IDEA: a ruled school notebook with a teacher's red pen
+   PICTURE: lesson cards as notebook tabs, big flashcards, progress ring
+   COLOUR and TYPE: paper white, ink blue-black, red-pen accent, sky support; Fredoka + Nunito
+   LAYOUT: one column app, card grid on home, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#14161f);--paper:light-dark(#ffffff,#1d2030);--ink:light-dark(#1b1f3b,#eef0fa);--mute:light-dark(#5b6080,#a5aac4);--line:light-dark(#e3e6f2,#2c3147);--red:light-dark(#d9382c,#ff7a6e);--sky:light-dark(#2f6fd0,#7fb2ff);--ok:light-dark(#18864b,#5fd396);--okbg:light-dark(#e3f6eb,#173326);--badbg:light-dark(#fde7e5,#3a1d1b);--soft:light-dark(#f2f5ff,#23283b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3.4vw,30px)}h3{font-size:20px}
+a{color:var(--sky)}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 80px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--mute)}.small{font-size:14px}
+.kid body,.kid{font-size:19px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">Đang tải bài học…</p></div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:22px}
+.nav a{margin-right:14px;font-weight:700;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+.stat b{display:block;font:600 clamp(26px,4vw,36px) Fredoka,sans-serif;color:var(--red)}
+.strip{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:800;margin:0 0 8px;padding:12px 16px;border-radius:14px;background:var(--paper);border:2px solid var(--line)}
+.unit{margin:24px 0 10px;font-size:19px;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:14px}
+.goal{color:var(--red)}
+.mascot{flex:none;width:84px;height:84px;padding:0;border:0;background:none;cursor:pointer}.mascot svg{width:100%;height:100%;display:block;overflow:visible}
+.no{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--mute);font-weight:800;font-size:14px}
+.power{flex:1 1 180px;height:14px;border-radius:9px;background:var(--line);overflow:hidden;align-self:center}.power i{display:block;height:100%;background:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.lesson{display:flex;align-items:center;gap:14px;padding:12px 16px;text-decoration:none;color:inherit;transition:transform .15s}
+.lesson:hover{transform:translateY(-2px);border-color:var(--sky)}
+.lesson .pic{font-size:34px;line-height:1;flex:none}
+.lesson .t{flex:1;display:grid}.lesson .t b{font-size:18px;line-height:1.2}
+.stars{flex:none;font-size:14px;white-space:nowrap}
+.new{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:2px 9px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.done{color:var(--ok)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+</style>
+
+<style>
+.sec{margin:26px 0}
+.flash{display:grid;place-items:center;text-align:center;min-height:260px;cursor:pointer;user-select:none;position:relative}
+.flash .pic{font-size:clamp(64px,12vw,96px);line-height:1.1}
+.flash .w{font:600 clamp(30px,6vw,44px) Fredoka,sans-serif}
+.flash .vi{font-size:22px;color:var(--red);font-weight:800}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--red)}
+.say{border:0;background:var(--soft);border-radius:12px;min-width:44px;min-height:44px;cursor:pointer;font-weight:800;color:var(--sky)}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line.nw{grid-template-columns:minmax(0,1fr) auto}
+.who{font-weight:800;color:var(--red);min-width:4em}
+.exl{display:flex;gap:10px;align-items:center;margin:8px 0}
+.tr{color:var(--mute);font-size:15px}
+.hide-vi .tr{display:none}
+.ex{margin-top:14px}
+.q{font-size:21px;font-weight:700;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.opt{min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-weight:700;cursor:pointer;text-align:left}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--red);background:var(--badbg)}
+.opt.sel{border-color:var(--sky);background:var(--soft)}
+.fb{margin-top:12px;font-weight:800;min-height:1.5em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--red)}
+.txt{min-height:52px;width:100%;max-width:420px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:18px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border:2px dashed var(--line);border-radius:14px;margin-bottom:10px}
+.prog{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.result{text-align:center}.big{font:600 clamp(48px,10vw,80px) Fredoka,sans-serif;color:var(--red)}
+.grammar{background:var(--soft);border-radius:16px;padding:14px 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) auto}.who{grid-column:1/-1}}
+</style>
+
+<style>
+.stz{margin-top:6px;font-size:20px;letter-spacing:.05em;color:var(--mute)}.stz b,.stl b{color:var(--red);text-transform:uppercase;font-weight:800}
+.stl{font-size:15px;color:var(--mute);margin-top:2px;letter-spacing:.02em}
+.aud{margin-bottom:14px}.aud ol{padding-left:22px;margin:10px 0 0}.aud li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.aud li>span{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.aud audio{display:block;width:100%;max-width:560px;height:40px;margin-top:6px}.aud audio[hidden]{display:none}
+.aud select{min-height:44px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper)}
+.aud .pick{display:inline-flex;align-items:center}
+.mic,.mic-note{display:none!important}.has-mic .mic{display:inline-flex!important;align-items:center;justify-content:center}.has-mic .mic-note{display:inline!important}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.fbk{margin-top:4px}.fbk .hit{color:var(--ok);font-weight:700}.fbk .miss{color:light-dark(#b3261e,#ff8a80);text-decoration:line-through}
+.hw textarea.txt{max-width:none;min-height:120px;font:inherit;resize:vertical}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}.ck input{width:20px;height:20px;margin-top:3px;flex:none}
+.hw h3,.lis h3{margin-top:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.snd .sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.snd .ipa{font:700 34px/1 Lora,Georgia,serif;color:var(--red)}.snd .kw{font-weight:700;font-size:20px}
+.lbl{font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--mute)}.pairs{display:flex;flex-wrap:wrap;gap:8px}.pr{display:inline-flex;align-items:center;gap:4px}
+.say.w{padding:6px 12px;font-weight:700}.vs{color:var(--mute)}.stz2{color:var(--ink);font-weight:600;letter-spacing:.03em}.stz2 b{color:var(--red);text-transform:uppercase;font-weight:800}
+.lis textarea.txt{max-width:none;min-height:110px;font:inherit;resize:vertical}.lis ol{padding-left:22px}.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}.vt td{vertical-align:middle}
+.navbox{display:grid;gap:6px;justify-items:end}.vbox{display:flex;align-items:center;gap:6px;color:var(--mute)}.vbox select{min-height:40px;max-width:min(100%,260px);padding:4px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px}
+@media(max-width:600px){.navbox{justify-items:start}}
+</style>
+<style id="theme">/* VOICE: calm, respectful, professional — an adult who reads economic news every morning
+   IDEA: the front page of a development economics newspaper, where every lesson is a short news item
+   PICTURE: Sprout, an original seedling in a pot beside a bar chart; tap it and it grows into a tree with a rising trend line
+   COLOUR and TYPE: newsprint cream, deep ink navy, growth green accent, report blue support, amber highlight; Lora headlines + Be Vietnam Pro body
+   LAYOUT: newspaper masthead with double rules, progress as a thin market ticker, lessons as numbered news items grouped by week */
+:root{--bg:light-dark(#f7f3ea,#12161d);--paper:light-dark(#fffdf8,#1a2029);--ink:light-dark(#16263d,#e9eef5);--mute:light-dark(#5a6678,#a3afc0);--line:light-dark(#ddd5c4,#2e3745);--red:light-dark(#1f7a4d,#5fd39a);--sky:light-dark(#2f63a8,#86b4ef);--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e4f4ea,#17301f);--badbg:light-dark(#fbe9e4,#3a1f1b);--soft:light-dark(#efe9dc,#222a35);--amber:light-dark(#b8691b,#f0b062);--uc:var(--red)}
+body{font-family:"Be Vietnam Pro",Nunito,system-ui,sans-serif;font-size:17px;background-image:none;background-color:var(--bg)}
+h1,h2,h3,.big,.flash .w,.stat b,.no{font-family:Lora,Georgia,serif;font-weight:700;letter-spacing:-.005em}
+h1{font-size:clamp(30px,4.8vw,46px)}
+.top{align-items:center;border-top:4px double var(--ink);border-bottom:4px double var(--ink);padding:14px 0 12px;margin-bottom:18px}
+.top h1{margin-bottom:2px}
+.top .muted{font-size:15px}.goal{color:var(--amber);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav a{margin:0;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--red)}
+.mascot{width:88px;height:88px}
+@media(max-width:600px){.mascot{width:68px;height:68px}}
+.mascot .seed,.mascot .tree{transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1);transform-box:view-box;transform-origin:60px 106px}
+.mascot .tree{opacity:0;transform:scaleY(.6)}
+.mascot.alt .seed{opacity:0;transform:scaleY(.6)}
+.mascot.alt .tree{opacity:1;transform:none}
+.mascot.cheer .seed{animation:sway 1.2s ease-in-out 2}
+@keyframes sway{50%{transform:rotate(-3deg) translateY(-4px)}}
+.result .mascot{width:120px;height:120px;margin:0 auto}
+.strip{align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:6px 0 12px;font-weight:600;font-size:15px}
+.strip b{font-family:Lora,serif;color:var(--ink);text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.power{height:8px;border-radius:4px;background:var(--line)}
+.power i{background:linear-gradient(90deg,var(--sky),var(--red))}
+.g0{--uc:light-dark(#2f63a8,#86b4ef)}.g1{--uc:light-dark(#1f7a4d,#5fd39a)}.g2{--uc:light-dark(#b8691b,#f0b062)}.g3{--uc:light-dark(#6b4fa3,#b9a2ec)}.g4{--uc:light-dark(#9b3b4a,#ee98a6)}.g5{--uc:light-dark(#2c7f86,#74d3da)}
+.unit{color:var(--uc);font-family:Lora,serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.1em;border-top:2px solid var(--uc);padding-top:8px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 0 var(--line)}
+.lesson{border-left:4px solid var(--uc);padding:14px 16px;background:var(--paper)}
+.lesson:hover{transform:translateY(-2px);border-color:var(--line);border-left-color:var(--uc);box-shadow:0 6px 16px rgb(22 38 61/.08)}
+.lesson .t b{font-family:Lora,serif;font-size:19px}
+.no{width:auto;height:auto;background:none;color:var(--uc);font-size:28px;border-radius:0;min-width:28px}
+.lesson .pic{font-size:30px}
+.new{background:var(--amber);color:#fff;letter-spacing:.06em}
+.tag{background:transparent;color:var(--uc,var(--red));border:1px solid currentColor;text-transform:uppercase;letter-spacing:.06em}
+.btn{border:1.5px solid var(--ink);border-radius:6px;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.say{border-radius:6px;background:var(--soft);color:var(--sky)}
+.opt{border-radius:6px;border:1.5px solid var(--line)}
+.opt:hover:not(:disabled){border-color:var(--sky)}
+.bar{height:6px}.bar i{background:var(--red)}
+.flash{background:var(--paper);border-top:4px solid var(--red)}
+.flash .vi{color:var(--amber)}
+.who{color:var(--sky)}
+.grammar{background:var(--soft);border-left:4px solid var(--amber);border-radius:4px}
+.big{color:var(--amber)}
+.stat b{color:var(--red)}
+.line{border-bottom:1px solid var(--line)}
+table th{font-family:Lora,serif}
+</style>
+<template id="mascot"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" xmlns:c2pa="http://c2pa.org/manifest">
+ <g class="seed" stroke="#16263d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M6 106h108" fill="none"/>
+  <rect x="10" y="84" width="16" height="22" rx="3" fill="#c9d8e8"/>
+  <rect x="31" y="70" width="16" height="36" rx="3" fill="#8fb3d6"/>
+  <rect x="52" y="54" width="16" height="52" rx="3" fill="#3f7fbf"/>
+  <path d="M95 82V54" fill="none" stroke="#2f8f5b"/>
+  <path d="M95 64q-16-2-20-16q15 0 20 16z" fill="#5cc58a"/>
+  <path d="M95 58q12-12 22-8q-6 14-22 8z" fill="#3fae72"/>
+  <path d="M78 82h34l-5 24h-24z" fill="#e8a24a"/>
+  <path d="M78 82h34" fill="none"/>
+  <circle cx="89" cy="92" r="2.2" fill="#16263d" stroke="none"/><circle cx="101" cy="92" r="2.2" fill="#16263d" stroke="none"/>
+  <path d="M90 98q5 4 10 0" fill="none" stroke-width="2.5"/>
+ </g>
+ <g class="tree" stroke="#16263d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M6 106h108" fill="none"/>
+  <rect x="10" y="74" width="16" height="32" rx="3" fill="#c9d8e8"/>
+  <rect x="31" y="56" width="16" height="50" rx="3" fill="#8fb3d6"/>
+  <rect x="52" y="36" width="16" height="70" rx="3" fill="#3f7fbf"/>
+  <path d="M12 66L58 26" fill="none" stroke="#e8a24a" stroke-width="4"/>
+  <path d="M48 24l12 0l-2 12" fill="none" stroke="#e8a24a" stroke-width="4"/>
+  <path d="M95 82V50" fill="none" stroke="#7a4e2a" stroke-width="5"/>
+  <circle cx="95" cy="42" r="20" fill="#3fae72"/>
+  <circle cx="86" cy="38" r="4" fill="#f2c94c" stroke-width="2"/><circle cx="104" cy="46" r="4" fill="#f2c94c" stroke-width="2"/>
+  <path d="M78 82h34l-5 24h-24z" fill="#e8a24a"/>
+  <circle cx="89" cy="92" r="2.2" fill="#16263d" stroke="none"/><circle cx="101" cy="92" r="2.2" fill="#16263d" stroke="none"/>
+  <path d="M89 97q6 6 12 0" fill="none" stroke-width="2.5"/>
+ </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4OGIyMWYxNy1lYzUyLTRkOWQtODIyZC02YjUxMTk4ZDNhOTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGlEaV8XckfeTXUCRyvT050AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNTUwOTJlZS03Yjc2LTRhMzctOWNiMi0xMTJmMDEwMjM1YzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNonHMOD+K19/29DOTQmFWeswAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggp3Xd8HWYnUFfU1XRF/IE2CJHLk0HsPK5+EW3HQx6hnikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIDc8Rf250EVIsbF9mJkCw0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAqvak17dbjibM2ynaVOucR0fuGV5g0X+FXCM+GOkOcpZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQeKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg4YjIxZjE3LWVjNTItNGQ5ZC04MjJkLTZiNTExOThkM2E5NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjExMjEzOGRjLWI0ZmEtNDcxNS1iMTRhLTNmMDUzZTYzMjMwMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCndd3wdZidQV9TVdEX8gTYIkcuTQew8rn4RbcdDHqGeKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggTvycISnzoipMZfn+7vNAzMVoPWXli9QjD4tIn0DkxcyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggIY199NJOVIqMvCrolCSJxVH82ZKnTabzIqVYeolxFSd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBIAgzKaliUO8c93AgdzueWfQYgsMbwz76dfHrnuwcNGeumSfsAxcSbNLZSs2IdBf3iNh1h5Ryg8c/IlsHu369c=</c2pa:manifest></metadata></svg></template>
+<script id="learner-data" type="application/json">{
+ "name": "chị",
+ "site_title": "Growth English",
+ "grade": "Người đi làm, 45 tuổi",
+ "level": "Pre-A1 → A1",
+ "interests": [
+  "đọc tin kinh tế",
+  "kinh tế phát triển"
+ ],
+ "goal": "5 buổi nền tảng: phát âm · ngữ pháp · nghe nói · từ kinh tế",
+ "kid_mode": false,
+ "accent": "en-US",
+ "review_size": 12,
+ "mascot_name": "Sprout",
+ "mascot_say": "Small steps, big growth!",
+ "fonts": [
+  "https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+ ],
+ "labels": {
+  "lesson": "Buổi",
+  "lessons": "Các buổi học",
+  "power": "Tiến độ",
+  "challenge": "Luyện tập",
+  "start": "Bắt đầu luyện tập →",
+  "new": "MỚI",
+  "review": "Ôn tập",
+  "results": "Kết quả"
+ },
+ "sheet_endpoint": "",
+ "sheet_url": ""
+}</script>
+<script id="lessons-data" type="application/json">[
+ {
+  "id": "B01",
+  "order": 1,
+  "title": "About me",
+  "title_vi": "Giới thiệu bản thân và công việc",
+  "topic": "Tuần 1 · Bubba's Food",
+  "level": "Pre-A1",
+  "minutes": 20,
+  "cover": "👋",
+  "date": "2026-12-03",
+  "goals": [
+   "Phát âm: /iː/ (sheep) – /ɪ/ (ship), số 13 – 30, trọng âm từ",
+   "Ngữ pháp: to be và hiện tại đơn (I teach / She teaches; Do you…?)",
+   "Nghe: Original English 1.03 Bubba's Food – Text, Vocab, Mini-Story A"
+  ],
+  "vocab": [
+   {
+    "word": "people",
+    "vi": "người, mọi người",
+    "emoji": "👥",
+    "ipa": "/ˈpiːpl/",
+    "example": "I work with young people.",
+    "example_vi": "Tôi làm việc với những người trẻ.",
+    "stress": "*peo*·ple"
+   },
+   {
+    "word": "economy",
+    "vi": "nền kinh tế",
+    "emoji": "🌐",
+    "ipa": "/ɪˈkɒnəmi/",
+    "example": "Vietnam's economy is strong.",
+    "example_vi": "Nền kinh tế Việt Nam vững mạnh.",
+    "stress": "e·*con*·o·my"
+   },
+   {
+    "word": "economics",
+    "vi": "kinh tế học",
+    "emoji": "📚",
+    "ipa": "/ˌiːkəˈnɒmɪks/",
+    "example": "I teach economics.",
+    "example_vi": "Tôi dạy kinh tế học.",
+    "stress": "e·co·*nom*·ics"
+   },
+   {
+    "word": "development",
+    "vi": "sự phát triển",
+    "emoji": "🌱",
+    "ipa": "/dɪˈveləpmənt/",
+    "example": "I teach development economics.",
+    "example_vi": "Tôi dạy kinh tế phát triển.",
+    "stress": "de·*vel*·op·ment"
+   },
+   {
+    "word": "university",
+    "vi": "trường đại học",
+    "emoji": "🏛️",
+    "ipa": "/ˌjuːnɪˈvɜːsəti/",
+    "example": "I work at a university.",
+    "example_vi": "Tôi làm việc ở một trường đại học.",
+    "stress": "u·ni·*ver*·si·ty"
+   },
+   {
+    "word": "lecturer",
+    "vi": "giảng viên",
+    "emoji": "👩‍🏫",
+    "ipa": "/ˈlektʃərə/",
+    "example": "I am a lecturer.",
+    "example_vi": "Tôi là giảng viên.",
+    "stress": "*lec*·tur·er"
+   },
+   {
+    "word": "research",
+    "vi": "nghiên cứu",
+    "emoji": "🔬",
+    "ipa": "/rɪˈsɜːtʃ/",
+    "example": "My research is about Vietnam.",
+    "example_vi": "Nghiên cứu của tôi về Việt Nam.",
+    "stress": "re·*search*"
+   },
+   {
+    "word": "news",
+    "vi": "tin tức",
+    "emoji": "📰",
+    "ipa": "/njuːz/",
+    "example": "I like reading economic news.",
+    "example_vi": "Tôi thích đọc tin kinh tế."
+   },
+   {
+    "word": "family",
+    "vi": "gia đình",
+    "emoji": "👨‍👩‍👧",
+    "ipa": "/ˈfæməli/",
+    "example": "I live in Hanoi with my family.",
+    "example_vi": "Tôi sống ở Hà Nội cùng gia đình.",
+    "stress": "*fam*·i·ly"
+   }
+  ],
+  "text": {
+   "type": "reading",
+   "title": "About me",
+   "lines": [
+    {
+     "en": "Hello! I am a lecturer at a university in Hanoi.",
+     "vi": "Xin chào! Tôi là giảng viên một trường đại học ở Hà Nội.",
+     "stress": "*Hel*lo! I'm a *lec*turer at a uni*ver*sity in Ha*noi*."
+    },
+    {
+     "en": "I teach development economics.",
+     "vi": "Tôi dạy kinh tế phát triển.",
+     "stress": "I *teach* de*vel*opment eco*nom*ics."
+    },
+    {
+     "en": "My research is about economic growth in Vietnam.",
+     "vi": "Nghiên cứu của tôi về tăng trưởng kinh tế ở Việt Nam.",
+     "stress": "My re*search* is about eco*nom*ic *growth* in Viet*nam*."
+    },
+    {
+     "en": "I work with many young people.",
+     "vi": "Tôi làm việc với nhiều người trẻ.",
+     "stress": "I *work* with *man*y *young* *peo*ple."
+    },
+    {
+     "en": "I live in Hanoi with my family.",
+     "vi": "Tôi sống ở Hà Nội cùng gia đình.",
+     "stress": "I *live* in Ha*noi* with my *fam*ily."
+    },
+    {
+     "en": "I like reading economic news every morning.",
+     "vi": "Tôi thích đọc tin kinh tế mỗi sáng.",
+     "stress": "I *like* *read*ing eco*nom*ic *news*."
+    }
+   ]
+  },
+  "grammar": {
+   "pattern": "I am … · I teach … · She teaches …",
+   "note_vi": "to be: I am · he/she/it is · you/we/they are. Hiện tại đơn dùng cho thói quen và sự thật: thêm -s/-es khi chủ ngữ là he/she/it (teach → teaches, work → works). Phủ định: don't/doesn't + động từ. Câu hỏi: Do you…? / Does she…?",
+   "examples": [
+    "I am a lecturer.",
+    "She teaches economics.",
+    "Do you work at a university?",
+    "He doesn't live in Hanoi."
+   ]
+  },
+  "exercises": [
+   {
+    "type": "listen",
+    "say": "sheep",
+    "options": [
+     "sheep",
+     "ship"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "ship",
+    "options": [
+     "sheep",
+     "ship"
+    ],
+    "answer": 1,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "thirteen",
+    "options": [
+     "thirteen (13)",
+     "thirty (30)"
+    ],
+    "answer": 0,
+    "keep_order": true,
+    "key": "thirteen"
+   },
+   {
+    "type": "listen",
+    "say": "thirty",
+    "options": [
+     "thirteen (13)",
+     "thirty (30)"
+    ],
+    "answer": 1,
+    "keep_order": true,
+    "key": "thirty"
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the long sound /iː/?",
+    "q_vi": "Từ nào có âm /iː/ dài?",
+    "options": [
+     "people",
+     "business",
+     "city"
+    ],
+    "answer": 0,
+    "key": "people"
+   },
+   {
+    "type": "fill",
+    "sentence": "I ___ a lecturer.",
+    "answer": "am",
+    "options": [
+     "am",
+     "is",
+     "are"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "She ___ development economics.",
+    "answer": "teaches",
+    "options": [
+     "teach",
+     "teaches"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "___ you work at a university?",
+    "answer": "Do",
+    "options": [
+     "Do",
+     "Does"
+    ]
+   },
+   {
+    "type": "order",
+    "sentence": "I teach development economics.",
+    "vi": "Tôi dạy kinh tế phát triển."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "economy",
+      "nền kinh tế"
+     ],
+     [
+      "research",
+      "nghiên cứu"
+     ],
+     [
+      "lecturer",
+      "giảng viên"
+     ],
+     [
+      "university",
+      "trường đại học"
+     ]
+    ]
+   },
+   {
+    "type": "spell",
+    "prompt": "🔬",
+    "say": "research",
+    "answer": "research",
+    "hint": "nghiên cứu"
+   },
+   {
+    "type": "listen",
+    "say": "She teaches development economics.",
+    "options": [
+     "She teaches development economics.",
+     "She teach development economics.",
+     "She reaches development economics."
+    ],
+    "answer": 0,
+    "key": "She teaches development economics."
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "q_vi": "Câu nào đúng?",
+    "options": [
+     "He work at a university.",
+     "He works at a university.",
+     "He working at a university."
+    ],
+    "answer": 1,
+    "key": "He works at a university."
+   },
+   {
+    "type": "mcq",
+    "q": "university – where is the stress?",
+    "q_vi": "Trọng âm của “university”?",
+    "options": [
+     "U-ni-ver-si-ty",
+     "u-NI-ver-si-ty",
+     "u-ni-VER-si-ty"
+    ],
+    "answer": 2,
+    "key": "u-ni-VER-si-ty",
+    "keep_order": true
+   },
+   {
+    "type": "fill",
+    "sentence": "My research ___ about economic growth.",
+    "answer": "is",
+    "key": "is (to be)"
+   },
+   {
+    "type": "fill",
+    "sentence": "She ___ (live) in Hanoi.",
+    "answer": "lives",
+    "key": "lives"
+   },
+   {
+    "type": "fill",
+    "sentence": "___ she teach economics?",
+    "answer": "Does",
+    "options": [
+     "Do",
+     "Does"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "He ___ like coffee.",
+    "answer": "doesn't",
+    "options": [
+     "don't",
+     "doesn't"
+    ]
+   },
+   {
+    "type": "order",
+    "sentence": "Do you like reading economic news?",
+    "vi": "Chị có thích đọc tin kinh tế không?"
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "people",
+      "mọi người"
+     ],
+     [
+      "business",
+      "kinh doanh"
+     ],
+     [
+      "development",
+      "sự phát triển"
+     ],
+     [
+      "economics",
+      "kinh tế học"
+     ],
+     [
+      "thirteen",
+      "13"
+     ]
+    ]
+   }
+  ],
+  "homework": {
+   "title": "“About me” – 1 phút",
+   "minutes": "1 phút",
+   "task": "Giới thiệu bản thân, công việc và hướng nghiên cứu của chị bằng 4–6 câu ngắn. Thay phần … bằng thông tin của chị.",
+   "frame": [
+    {
+     "en": "My name is …",
+     "stress": "my *name* is …",
+     "vi": "Tên tôi là …"
+    },
+    {
+     "en": "I work at … University in Hanoi.",
+     "stress": "I *work* at … u·ni*ver*sity in Ha*noi*.",
+     "vi": "Tôi làm việc ở Trường Đại học … tại Hà Nội."
+    },
+    {
+     "en": "I teach and do research in development economics.",
+     "stress": "I *teach* and do re*search* in de*vel*opment eco*nom*ics.",
+     "vi": "Tôi giảng dạy và nghiên cứu kinh tế phát triển."
+    },
+    {
+     "en": "My research is about …",
+     "stress": "my re*search* is a*bout* …",
+     "vi": "Nghiên cứu của tôi về …"
+    }
+   ]
+  },
+  "pron": {
+   "book": "Ship or Sheep? – Diagnostic Test A (tr. ix, track A2), Unit 1 (tr. 3, A5–A11), Unit 2 (tr. 7, A12–A18)",
+   "sounds": [
+    {
+     "ipa": "/iː/",
+     "key": "sheep",
+     "tip": "Âm DÀI. Kéo môi sang hai bên như đang cười, lưỡi cao, giữ âm lâu hơn tiếng Việt “i”.",
+     "pairs": [
+      [
+       "sheep",
+       "ship"
+      ],
+      [
+       "leave",
+       "live"
+      ],
+      [
+       "seat",
+       "sit"
+      ],
+      [
+       "feel",
+       "fill"
+      ]
+     ],
+     "words": [
+      "GDP",
+      "people",
+      "economics",
+      "region",
+      "increase"
+     ]
+    },
+    {
+     "ipa": "/ɪ/",
+     "key": "ship",
+     "tip": "Âm NGẮN. Thả lỏng miệng, lưỡi thấp hơn /iː/ một chút, đọc gọn, nhanh.",
+     "pairs": [
+      [
+       "it",
+       "eat"
+      ],
+      [
+       "hit",
+       "heat"
+      ]
+     ],
+     "words": [
+      "business",
+      "invest",
+      "city",
+      "billion",
+      "living"
+     ]
+    },
+    {
+     "ipa": "13 – 30",
+     "key": "số -teen / -ty",
+     "tip": "-teen nhấn ở CUỐI (thir-TEEN); -ty nhấn ở ĐẦU (THIR-ty). Nói sai là lệch con số kinh tế.",
+     "pairs": [
+      [
+       "thirteen",
+       "thirty"
+      ],
+      [
+       "fourteen",
+       "forty"
+      ],
+      [
+       "fifteen",
+       "fifty"
+      ]
+     ],
+     "words": []
+    }
+   ],
+   "stress": [
+    {
+     "word": "economy",
+     "mark": "e·*con*·o·my"
+    },
+    {
+     "word": "economics",
+     "mark": "e·co·*nom*·ics"
+    },
+    {
+     "word": "development",
+     "mark": "de·*vel*·op·ment"
+    },
+    {
+     "word": "university",
+     "mark": "u·ni·*ver*·si·ty"
+    },
+    {
+     "word": "lecturer",
+     "mark": "*lec*·tur·er"
+    },
+    {
+     "word": "research",
+     "mark": "re·*search*"
+    }
+   ]
+  },
+  "listen": {
+   "title": "1.03 Bubba's Food – phần 1 (tuần 1)",
+   "folder": "Original English/1.03. Bubba_s Food Lessons",
+   "steps": [
+    "Mở Bubbas Food Text.pdf, đọc một lần, đánh dấu những từ chưa biết (đối chiếu bảng từ mới bên dưới).",
+    "Nghe Bubba_s Food Vocab.mp3 (13 phút) – nghe giải thích từ, không cần ghi chép.",
+    "Nghe Bubba_s Food MS-A.mp3 (15 phút) – mỗi khi nghe câu hỏi, dừng và trả lời TO bằng 1–2 từ.",
+    "Nghe Bubba_s Food Audio.mp3 (2 phút) 3 lần: lần 1 nhìn text, lần 2–3 không nhìn.",
+    "Viết câu trả lời các câu hỏi bên dưới. Mỗi ngày nghe lại cả bộ 30–45 phút."
+   ],
+   "vocab": [
+    {
+     "word": "cat food",
+     "ipa": "/ˈkæt fuːd/",
+     "vi": "thức ăn cho mèo"
+    },
+    {
+     "word": "married",
+     "ipa": "/ˈmærid/",
+     "vi": "đã kết hôn"
+    },
+    {
+     "word": "children",
+     "ipa": "/ˈtʃɪldrən/",
+     "vi": "con cái (số nhiều của child)"
+    },
+    {
+     "word": "son",
+     "ipa": "/sʌn/",
+     "vi": "con trai"
+    },
+    {
+     "word": "daughter",
+     "ipa": "/ˈdɔːtə/",
+     "vi": "con gái"
+    },
+    {
+     "word": "huge",
+     "ipa": "/hjuːdʒ/",
+     "vi": "rất to, khổng lồ"
+    },
+    {
+     "word": "weigh",
+     "ipa": "/weɪ/",
+     "vi": "nặng (bao nhiêu)"
+    },
+    {
+     "word": "pound",
+     "ipa": "/paʊnd/",
+     "vi": "pao (≈ 0,45 kg)"
+    },
+    {
+     "word": "pet store",
+     "ipa": "/ˈpet stɔː/",
+     "vi": "cửa hàng thú cưng"
+    },
+    {
+     "word": "drove",
+     "ipa": "/drəʊv/",
+     "vi": "đã lái xe (drive → drove)"
+    }
+   ],
+   "questions": [
+    "Where does Sara live?",
+    "How old is Sara?",
+    "What is her husband's name?",
+    "How many children do they have?",
+    "How big is Bubba?",
+    "Where did Sara go at 9 a.m.?"
+   ],
+   "summary_vi": "Sara Smith sống ở San Francisco, 30 tuổi, đã lập gia đình với John và có hai con nhỏ. Cả nhà nuôi một con mèo tên Bubba – con mèo to khác thường, nặng hơn cả một người lớn. Một buổi sáng, Sara lái xe đến cửa hàng thú cưng để mua thức ăn cho Bubba. Câu chuyện cố tình phóng đại để người nghe nhớ các con số: tuổi, địa chỉ, cân nặng, giờ giấc.",
+   "phrases": [
+    {
+     "en": "go shopping for (something)",
+     "vi": "đi mua (thứ gì)",
+     "ex": "She went shopping for cat food."
+    },
+    {
+     "en": "have lived … since …",
+     "vi": "đã sống ở … từ năm …",
+     "ex": "I have lived in Hanoi since 2005."
+    },
+    {
+     "en": "have been married for … years",
+     "vi": "đã kết hôn được … năm",
+     "ex": "They have been married for ten years."
+    },
+    {
+     "en": "be … years old",
+     "vi": "… tuổi",
+     "ex": "My son is seven years old."
+    },
+    {
+     "en": "get into a car",
+     "vi": "lên xe ô tô",
+     "ex": "She got into her car at 9 a.m."
+    }
+   ]
+  }
+ },
+ {
+  "id": "B02",
+  "order": 2,
+  "title": "Money and prices",
+  "title_vi": "Tiền, giá cả và thuế",
+  "topic": "Tuần 1 · Bubba's Food",
+  "level": "Pre-A1",
+  "minutes": 20,
+  "cover": "💵",
+  "date": "2026-12-03",
+  "goals": [
+   "Phát âm: /e/ (pen) – /æ/ (man); đuôi -ed đọc /t/, /d/, /ɪd/",
+   "Ngữ pháp: quá khứ đơn – có quy tắc, bất quy tắc, didn't, Did…?",
+   "Nghe: Bubba's Food – Mini-Story B, Mini-Story C, bài gốc"
+  ],
+  "vocab": [
+   {
+    "word": "price",
+    "vi": "giá",
+    "emoji": "🏷️",
+    "ipa": "/praɪs/",
+    "example": "The price was fifteen dollars.",
+    "example_vi": "Giá là 15 đô la."
+   },
+   {
+    "word": "tax",
+    "vi": "thuế",
+    "emoji": "🧾",
+    "ipa": "/tæks/",
+    "example": "She paid ten dollars plus tax.",
+    "example_vi": "Cô ấy trả 10 đô cộng thuế."
+   },
+   {
+    "word": "save",
+    "vi": "tiết kiệm",
+    "emoji": "🐷",
+    "ipa": "/seɪv/",
+    "example": "She saved fifty thousand dong.",
+    "example_vi": "Cô ấy tiết kiệm được 50.000 đồng."
+   },
+   {
+    "word": "bought",
+    "vi": "đã mua (buy → bought)",
+    "emoji": "🛍️",
+    "ipa": "/bɔːt/",
+    "example": "She bought a big bag of coffee.",
+    "example_vi": "Cô ấy mua một túi cà phê lớn."
+   },
+   {
+    "word": "supermarket",
+    "vi": "siêu thị",
+    "emoji": "🏪",
+    "ipa": "/ˈsuːpəmɑːkɪt/",
+    "example": "Mai went to the supermarket.",
+    "example_vi": "Mai đi siêu thị.",
+    "stress": "*su*·per·mar·ket"
+   },
+   {
+    "word": "regular",
+    "vi": "thông thường",
+    "emoji": "🏷️",
+    "ipa": "/ˈreɡjələ/",
+    "example": "The regular price was 200,000 dong.",
+    "example_vi": "Giá thông thường là 200.000 đồng.",
+    "stress": "*reg*·u·lar"
+   },
+   {
+    "word": "on sale",
+    "vi": "đang giảm giá",
+    "emoji": "🔖",
+    "ipa": "/ɒn ˈseɪl/",
+    "example": "The coffee was on sale.",
+    "example_vi": "Cà phê đang giảm giá."
+   },
+   {
+    "word": "paid",
+    "vi": "đã trả tiền (pay → paid)",
+    "emoji": "💳",
+    "ipa": "/peɪd/",
+    "example": "She paid 150,000 dong plus tax.",
+    "example_vi": "Cô ấy trả 150.000 đồng cộng thuế."
+   },
+   {
+    "word": "bag",
+    "vi": "cái túi",
+    "emoji": "🛍️",
+    "ipa": "/bæɡ/",
+    "example": "She bought a big bag of coffee.",
+    "example_vi": "Cô ấy mua một túi cà phê lớn."
+   }
+  ],
+  "text": {
+   "type": "reading",
+   "title": "A trip to the supermarket",
+   "lines": [
+    {
+     "en": "Last Saturday, Mai went to the supermarket.",
+     "vi": "Thứ Bảy tuần trước, Mai đi siêu thị.",
+     "stress": "*Last* *Sat*urday, *Mai* *went* to the *su*permarket."
+    },
+    {
+     "en": "She bought rice, fruit and a big bag of coffee.",
+     "vi": "Cô ấy mua gạo, hoa quả và một túi cà phê lớn.",
+     "stress": "She *bought* *rice*, *fruit* and a *big* *bag* of *cof*fee."
+    },
+    {
+     "en": "The regular price of the coffee was 200,000 dong.",
+     "vi": "Giá thông thường của túi cà phê là 200.000 đồng.",
+     "stress": "The *reg*ular *price* of the *cof*fee was *two* *hun*dred *thou*sand *dong*."
+    },
+    {
+     "en": "It was on sale, so she paid 150,000 dong plus tax.",
+     "vi": "Hàng đang giảm giá nên cô ấy trả 150.000 đồng cộng thuế.",
+     "stress": "It was on *sale*, so she *paid* *one* *fif*ty *thou*sand *dong* plus *tax*."
+    },
+    {
+     "en": "She saved 50,000 dong.",
+     "vi": "Cô ấy tiết kiệm được 50.000 đồng.",
+     "stress": "She *saved* *fif*ty *thou*sand *dong*."
+    },
+    {
+     "en": "She was very happy with her shopping.",
+     "vi": "Cô ấy rất vui với chuyến mua sắm.",
+     "stress": "She was *ver*y *hap*py with her *shop*ping."
+    }
+   ]
+  },
+  "grammar": {
+   "pattern": "went · bought · paid · saved",
+   "note_vi": "Quá khứ đơn kể việc đã xong. Động từ có quy tắc thêm -ed: đọc /t/ sau p, k, s, sh, ch (worked); /d/ sau âm hữu thanh (saved); /ɪd/ sau t, d (wanted). Bất quy tắc hay gặp: go → went, buy → bought, pay → paid, grow → grew, rise → rose. Phủ định: didn't + động từ nguyên mẫu. Câu hỏi: Did you…?",
+   "examples": [
+    "She bought a big bag of coffee.",
+    "Prices rose last year.",
+    "I didn't buy a car.",
+    "Did you pay the tax?"
+   ]
+  },
+  "exercises": [
+   {
+    "type": "listen",
+    "say": "pen",
+    "options": [
+     "pen",
+     "pan"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "man",
+    "options": [
+     "men",
+     "man"
+    ],
+    "answer": 1,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "tax",
+    "options": [
+     "tax",
+     "text"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "saved – the -ed sounds like…",
+    "q_vi": "Đuôi -ed trong “saved” đọc là?",
+    "options": [
+     "/t/",
+     "/d/",
+     "/ɪd/"
+    ],
+    "answer": 1,
+    "keep_order": true,
+    "key": "saved /d/"
+   },
+   {
+    "type": "mcq",
+    "q": "wanted – the -ed sounds like…",
+    "q_vi": "Đuôi -ed trong “wanted” đọc là?",
+    "options": [
+     "/t/",
+     "/d/",
+     "/ɪd/"
+    ],
+    "answer": 2,
+    "keep_order": true,
+    "key": "wanted /ɪd/"
+   },
+   {
+    "type": "mcq",
+    "q": "worked – the -ed sounds like…",
+    "q_vi": "Đuôi -ed trong “worked” đọc là?",
+    "options": [
+     "/t/",
+     "/d/",
+     "/ɪd/"
+    ],
+    "answer": 0,
+    "keep_order": true,
+    "key": "worked /t/"
+   },
+   {
+    "type": "fill",
+    "sentence": "Yesterday she ___ to the bank.",
+    "answer": "went",
+    "options": [
+     "go",
+     "went",
+     "goes"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "buy → ___",
+    "answer": "bought",
+    "key": "bought"
+   },
+   {
+    "type": "fill",
+    "sentence": "I ___ buy a car last year.",
+    "answer": "didn't",
+    "options": [
+     "didn't",
+     "don't"
+    ]
+   },
+   {
+    "type": "order",
+    "sentence": "She paid 150,000 dong plus tax.",
+    "vi": "Cô ấy trả 150.000 đồng cộng thuế."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "price",
+      "giá"
+     ],
+     [
+      "tax",
+      "thuế"
+     ],
+     [
+      "salary",
+      "lương"
+     ],
+     [
+      "budget",
+      "ngân sách"
+     ]
+    ]
+   },
+   {
+    "type": "spell",
+    "prompt": "🏦",
+    "say": "bank",
+    "answer": "bank",
+    "hint": "ngân hàng"
+   },
+   {
+    "type": "listen",
+    "say": "She saved fifty thousand dong.",
+    "options": [
+     "She saved fifty thousand dong.",
+     "She saves fifteen thousand dong.",
+     "She saved fifteen thousand dong."
+    ],
+    "answer": 0,
+    "key": "fifty thousand"
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "q_vi": "Câu nào đúng?",
+    "options": [
+     "Did you paid the tax?",
+     "Did you pay the tax?",
+     "Do you paid the tax?"
+    ],
+    "answer": 1,
+    "key": "Did you pay…?"
+   },
+   {
+    "type": "fill",
+    "sentence": "pay → ___",
+    "answer": "paid",
+    "key": "paid"
+   },
+   {
+    "type": "fill",
+    "sentence": "grow → ___",
+    "answer": "grew",
+    "key": "grew"
+   },
+   {
+    "type": "fill",
+    "sentence": "Prices ___ last year.",
+    "answer": "rose",
+    "options": [
+     "rise",
+     "rose",
+     "risen"
+    ]
+   },
+   {
+    "type": "mcq",
+    "q": "developed – the -ed sounds like…",
+    "q_vi": "Đuôi -ed trong “developed” đọc là?",
+    "options": [
+     "/t/",
+     "/d/",
+     "/ɪd/"
+    ],
+    "answer": 0,
+    "key": "developed /t/",
+    "keep_order": true
+   },
+   {
+    "type": "order",
+    "sentence": "She didn't buy a new car last year.",
+    "vi": "Năm ngoái cô ấy không mua xe mới."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "income",
+      "thu nhập"
+     ],
+     [
+      "spend",
+      "tiêu tiền"
+     ],
+     [
+      "save",
+      "tiết kiệm"
+     ],
+     [
+      "credit",
+      "tín dụng"
+     ],
+     [
+      "bought",
+      "đã mua"
+     ]
+    ]
+   }
+  ],
+  "homework": {
+   "title": "Kể lại chuyện Bubba – 1–2 phút",
+   "minutes": "1–2 phút",
+   "task": "Kể lại câu chuyện Bubba's Food bằng thì quá khứ, có ít nhất 4 con số (tuổi, giờ, số túi, giá tiền).",
+   "frame": [
+    {
+     "en": "Sara lives in San Francisco.",
+     "stress": "*Sa*ra *lives* in San Fran*cis*co.",
+     "vi": "Sara sống ở San Francisco."
+    },
+    {
+     "en": "At nine o'clock, she drove to the pet store.",
+     "stress": "at *nine* o'*clock*, she *drove* to the *pet* store.",
+     "vi": "Lúc 9 giờ, cô ấy lái xe đến cửa hàng thú cưng."
+    },
+    {
+     "en": "She bought … bags of cat food.",
+     "stress": "she *bought* … *bags* of *cat* food.",
+     "vi": "Cô ấy mua … túi thức ăn cho mèo."
+    },
+    {
+     "en": "She paid … dollars plus tax.",
+     "stress": "she *paid* … *dol*lars plus *tax*.",
+     "vi": "Cô ấy trả … đô la cộng thuế."
+    }
+   ]
+  },
+  "pron": {
+   "book": "Ship or Sheep? – Unit 3 (tr. 11, A19–A25), Unit 4 (tr. 15, A26–A34), Unit 25 (tr. 89, B91–B96), Unit 26 (tr. 93, C2–C7)",
+   "sounds": [
+    {
+     "ipa": "/e/",
+     "key": "pen",
+     "tip": "Mở miệng vừa phải, môi hơi kéo sang hai bên, đọc ngắn.",
+     "pairs": [
+      [
+       "pen",
+       "pan"
+      ],
+      [
+       "men",
+       "man"
+      ],
+      [
+       "bed",
+       "bad"
+      ],
+      [
+       "said",
+       "sad"
+      ]
+     ],
+     "words": [
+      "credit",
+      "debt",
+      "spend",
+      "rent",
+      "develop"
+     ]
+    },
+    {
+     "ipa": "/æ/",
+     "key": "man",
+     "tip": "Mở miệng RỘNG, hạ hàm dưới, âm nằm giữa “e” và “a” của tiếng Việt.",
+     "pairs": [
+      [
+       "bag",
+       "beg"
+      ],
+      [
+       "tax",
+       "text"
+      ]
+     ],
+     "words": [
+      "tax",
+      "bank",
+      "capital",
+      "plan",
+      "salary"
+     ]
+    },
+    {
+     "ipa": "-ed",
+     "key": "/t/ · /d/ · /ɪd/",
+     "tip": "/t/ sau p, k, s, sh, ch, f · /d/ sau âm hữu thanh (nguyên âm, b, g, v, z, m, n, l) · /ɪd/ sau t, d. Luôn đọc rõ âm cuối.",
+     "pairs": [],
+     "words": [
+      "worked (/t/)",
+      "developed (/t/)",
+      "saved (/d/)",
+      "raised (/d/)",
+      "wanted (/ɪd/)",
+      "exported (/ɪd/)"
+     ]
+    }
+   ],
+   "stress": [
+    {
+     "word": "supermarket",
+     "mark": "*su*·per·mar·ket"
+    },
+    {
+     "word": "regular",
+     "mark": "*reg*·u·lar"
+    },
+    {
+     "word": "salary",
+     "mark": "*sal*·a·ry"
+    },
+    {
+     "word": "income",
+     "mark": "*in*·come"
+    },
+    {
+     "word": "budget",
+     "mark": "*bud*·get"
+    },
+    {
+     "word": "coffee",
+     "mark": "*cof*·fee"
+    }
+   ]
+  },
+  "listen": {
+   "title": "1.03 Bubba's Food – phần 2 (tuần 1)",
+   "folder": "Original English/1.03. Bubba_s Food Lessons",
+   "steps": [
+    "Nghe lại Bubba_s Food Audio.mp3 (2 phút) một lần để nhớ câu chuyện.",
+    "Nghe Bubba_s Food MS-B.mp3 (14 phút) – trả lời to từng câu hỏi.",
+    "Nghe Bubba_s Food MS-C.mp3 (15 phút) – trả lời nhanh hơn lần trước.",
+    "Nghe Audio thêm 2 lần và nói đuổi theo từng câu (shadowing), chú ý các con số.",
+    "Viết câu trả lời các câu hỏi bên dưới. Mỗi ngày nghe lại cả bộ 30–45 phút."
+   ],
+   "vocab": [
+    {
+     "word": "each",
+     "ipa": "/iːtʃ/",
+     "vi": "mỗi (cái)"
+    },
+    {
+     "word": "plus tax",
+     "ipa": "/plʌs tæks/",
+     "vi": "cộng thuế"
+    },
+    {
+     "word": "regular price",
+     "ipa": "/ˈreɡjələ praɪs/",
+     "vi": "giá thông thường"
+    },
+    {
+     "word": "total",
+     "ipa": "/ˈtəʊtl/",
+     "vi": "tổng cộng"
+    },
+    {
+     "word": "credit card",
+     "ipa": "/ˈkredɪt kɑːd/",
+     "vi": "thẻ tín dụng"
+    },
+    {
+     "word": "convenience store",
+     "ipa": "/kənˈviːniəns stɔː/",
+     "vi": "cửa hàng tiện lợi"
+    },
+    {
+     "word": "gallon",
+     "ipa": "/ˈɡælən/",
+     "vi": "ga-lông (≈ 3,8 lít)"
+    },
+    {
+     "word": "change",
+     "ipa": "/tʃeɪndʒ/",
+     "vi": "tiền thừa trả lại"
+    },
+    {
+     "word": "hungry",
+     "ipa": "/ˈhʌŋɡri/",
+     "vi": "đói"
+    }
+   ],
+   "questions": [
+    "How many bags of cat food did Sara buy?",
+    "How much was one bag?",
+    "What was the regular price?",
+    "How did Sara pay?",
+    "What did she buy at the convenience store?",
+    "What time did she get home, and who was waiting?"
+   ],
+   "summary_vi": "Ở cửa hàng, Sara mua rất nhiều túi thức ăn cho mèo với giá rẻ hơn giá thường, nên được một món hời, và trả bằng thẻ tín dụng. Trên đường về, chị ghé cửa hàng tiện lợi mua thật nhiều sữa cho Bubba, trả tiền mặt và nhận lại tiền thừa. Về đến nhà, Bubba đã đứng đợi ở cửa vì quá đói. Phần này luyện cách nói giá, tổng tiền và giờ giấc.",
+   "phrases": [
+    {
+     "en": "for (a price) each",
+     "vi": "giá … mỗi cái",
+     "ex": "The bags were ten dollars each."
+    },
+    {
+     "en": "get a good deal",
+     "vi": "mua được giá hời",
+     "ex": "I got a good deal on this laptop."
+    },
+    {
+     "en": "pay by credit card",
+     "vi": "trả bằng thẻ tín dụng",
+     "ex": "Can I pay by credit card?"
+    },
+    {
+     "en": "on the way home",
+     "vi": "trên đường về nhà",
+     "ex": "I bought milk on the way home."
+    },
+    {
+     "en": "get … back in change",
+     "vi": "nhận lại … tiền thừa",
+     "ex": "I paid 100,000 and got 20,000 back in change."
+    }
+   ]
+  }
+ },
+ {
+  "id": "B03",
+  "order": 3,
+  "title": "The economy is growing",
+  "title_vi": "Nền kinh tế đang tăng trưởng",
+  "topic": "Tuần 2 · The Race",
+  "level": "A1",
+  "minutes": 20,
+  "cover": "📈",
+  "date": "2026-12-03",
+  "goals": [
+   "Phát âm: /ʌ/ (cup), âm yếu /ə/, trọng âm từ",
+   "Ngữ pháp: hiện tại tiếp diễn và hiện tại đơn",
+   "Tin thật: GDP quý III/2026 tăng 9,95% (VietnamPlus/TTXVN, 10/2026)",
+   "Nghe: Original English 1.08 The Race – Text, Vocab, Mini-Story"
+  ],
+  "vocab": [
+   {
+    "word": "GDP",
+    "vi": "tổng sản phẩm quốc nội",
+    "emoji": "📊",
+    "ipa": "/ˌdʒiː diː ˈpiː/",
+    "example": "GDP grew 9.95 per cent.",
+    "example_vi": "GDP tăng 9,95%.",
+    "stress": "G·D·*P*"
+   },
+   {
+    "word": "quarter",
+    "vi": "quý (3 tháng)",
+    "emoji": "🗓️",
+    "ipa": "/ˈkwɔːtə/",
+    "example": "the third quarter of 2026",
+    "example_vi": "quý III năm 2026",
+    "stress": "*quar*·ter"
+   },
+   {
+    "word": "per cent",
+    "vi": "phần trăm",
+    "emoji": "💯",
+    "ipa": "/pə ˈsent/",
+    "example": "nine point nine five per cent",
+    "example_vi": "9,95%",
+    "stress": "per *cent*"
+   },
+   {
+    "word": "grow",
+    "vi": "tăng trưởng (grow → grew)",
+    "emoji": "🌿",
+    "ipa": "/ɡrəʊ/",
+    "example": "The economy is growing fast.",
+    "example_vi": "Nền kinh tế đang tăng nhanh."
+   },
+   {
+    "word": "fast",
+    "vi": "nhanh",
+    "emoji": "⚡",
+    "ipa": "/fɑːst/",
+    "example": "Prices are rising fast.",
+    "example_vi": "Giá đang tăng nhanh."
+   },
+   {
+    "word": "statistics",
+    "vi": "thống kê",
+    "emoji": "📊",
+    "ipa": "/stəˈtɪstɪks/",
+    "example": "the National Statistics Office",
+    "example_vi": "Cục Thống kê",
+    "stress": "sta·*tis*·tics"
+   },
+   {
+    "word": "month",
+    "vi": "tháng",
+    "emoji": "🗓️",
+    "ipa": "/mʌnθ/",
+    "example": "in the first nine months",
+    "example_vi": "trong chín tháng đầu năm"
+   },
+   {
+    "word": "talk about",
+    "vi": "nói về, bàn về",
+    "emoji": "💬",
+    "ipa": "/ˈtɔːk əˌbaʊt/",
+    "example": "Many people are talking about this news.",
+    "example_vi": "Nhiều người đang bàn về tin này."
+   },
+   {
+    "word": "motorcycle",
+    "vi": "xe máy",
+    "emoji": "🏍️",
+    "ipa": "/ˈməʊtəsaɪkl/",
+    "example": "Allen is riding his motorcycle.",
+    "example_vi": "Allen đang đi xe máy.",
+    "stress": "*mo*·tor·cy·cle"
+   },
+   {
+    "word": "driver",
+    "vi": "người lái xe",
+    "emoji": "🚗",
+    "ipa": "/ˈdraɪvə/",
+    "example": "The two drivers are waiting.",
+    "example_vi": "Hai người lái xe đang chờ.",
+    "stress": "*driv*·er"
+   },
+   {
+    "word": "wait",
+    "vi": "chờ, đợi",
+    "emoji": "⏳",
+    "ipa": "/weɪt/",
+    "example": "They are waiting at the light.",
+    "example_vi": "Họ đang chờ đèn."
+   }
+  ],
+  "text": {
+   "type": "reading",
+   "title": "Tin vắn: GDP quý III/2026",
+   "lines": [
+    {
+     "en": "Vietnam's economy is growing fast this year.",
+     "vi": "Năm nay nền kinh tế Việt Nam đang tăng trưởng nhanh.",
+     "stress": "Viet*nam*'s e*con*omy is *grow*ing *fast* this *year*."
+    },
+    {
+     "en": "In the third quarter of 2026, GDP grew 9.95 per cent.",
+     "vi": "Quý III năm 2026, GDP tăng 9,95%.",
+     "stress": "In the *third* *quar*ter of *twen*ty *twen*ty-*six*, G D *P* *grew* *nine* point *nine* *five* per *cent*."
+    },
+    {
+     "en": "In the first nine months, the economy grew 9.01 per cent.",
+     "vi": "Chín tháng đầu năm, nền kinh tế tăng 9,01%.",
+     "stress": "In the *first* *nine* *months*, the e*con*omy *grew* *nine* point *oh* *one* per *cent*."
+    },
+    {
+     "en": "The numbers come from the National Statistics Office.",
+     "vi": "Số liệu do Cục Thống kê công bố.",
+     "stress": "The *num*bers *come* from the *Na*tional Sta*tis*tics *Of*fice."
+    },
+    {
+     "en": "Today, many people are talking about this news.",
+     "vi": "Hôm nay nhiều người đang bàn về tin này.",
+     "stress": "To*day*, *man*y *peo*ple are *talk*ing about this *news*."
+    }
+   ]
+  },
+  "grammar": {
+   "pattern": "is growing (đang) · grows (thường, sự thật)",
+   "note_vi": "Hiện tại tiếp diễn: am/is/are + V-ing cho việc đang diễn ra hoặc xu hướng hiện nay (The economy is growing). Hiện tại đơn cho sự thật chung, thói quen (Vietnam exports electronics). Bài The Race kể ở thì hiện tại – để ý cả hai dạng khi nghe.",
+   "examples": [
+    "The economy is growing fast.",
+    "Vietnam exports electronics.",
+    "Prices are rising this month.",
+    "I usually read the news in the morning."
+   ]
+  },
+  "exercises": [
+   {
+    "type": "listen",
+    "say": "cup",
+    "options": [
+     "cup",
+     "cap"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "economy – where is the stress?",
+    "q_vi": "Trọng âm của “economy” rơi vào đâu?",
+    "options": [
+     "E-con-o-my",
+     "e-CON-o-my",
+     "e-con-O-my"
+    ],
+    "answer": 1,
+    "keep_order": true,
+    "key": "e-CON-o-my"
+   },
+   {
+    "type": "mcq",
+    "q": "economic – where is the stress?",
+    "q_vi": "Trọng âm của “economic”?",
+    "options": [
+     "E-co-nom-ic",
+     "e-CO-nom-ic",
+     "e-co-NOM-ic"
+    ],
+    "answer": 2,
+    "keep_order": true,
+    "key": "e-co-NOM-ic"
+   },
+   {
+    "type": "mcq",
+    "q": "development – where is the stress?",
+    "q_vi": "Trọng âm của “development”?",
+    "options": [
+     "DE-vel-op-ment",
+     "de-VEL-op-ment",
+     "de-vel-OP-ment"
+    ],
+    "answer": 1,
+    "keep_order": true,
+    "key": "de-VEL-op-ment"
+   },
+   {
+    "type": "listen",
+    "say": "nine point nine five per cent",
+    "options": [
+     "9.95%",
+     "9.59%",
+     "5.99%"
+    ],
+    "answer": 0,
+    "key": "9.95%"
+   },
+   {
+    "type": "fill",
+    "sentence": "The economy ___ growing fast this year.",
+    "answer": "is",
+    "options": [
+     "is",
+     "are",
+     "does"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "Vietnam ___ electronics to many countries.",
+    "answer": "exports",
+    "options": [
+     "export",
+     "exports"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "Look! Prices ___ this month.",
+    "answer": "are rising",
+    "options": [
+     "rise",
+     "are rising"
+    ]
+   },
+   {
+    "type": "order",
+    "sentence": "GDP grew 9.95 per cent in the third quarter.",
+    "vi": "GDP tăng 9,95% trong quý III."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "GDP",
+      "tổng sản phẩm quốc nội"
+     ],
+     [
+      "quarter",
+      "quý"
+     ],
+     [
+      "per cent",
+      "phần trăm"
+     ],
+     [
+      "export",
+      "xuất khẩu"
+     ]
+    ]
+   },
+   {
+    "type": "spell",
+    "prompt": "🗺️",
+    "say": "country",
+    "answer": "country",
+    "hint": "quốc gia"
+   },
+   {
+    "type": "listen",
+    "say": "The economy grew nine point oh one per cent.",
+    "options": [
+     "9.01%",
+     "9.10%",
+     "9.91%"
+    ],
+    "answer": 0,
+    "key": "9.01%"
+   },
+   {
+    "type": "mcq",
+    "q": "country – where is the stress?",
+    "q_vi": "Trọng âm của “country”?",
+    "options": [
+     "COUN-try",
+     "coun-TRY"
+    ],
+    "answer": 0,
+    "key": "COUN-try",
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "q_vi": "Câu nào đúng?",
+    "options": [
+     "The economy is grow fast.",
+     "The economy is growing fast.",
+     "The economy growing fast."
+    ],
+    "answer": 1,
+    "key": "is growing"
+   },
+   {
+    "type": "fill",
+    "sentence": "Right now, many people ___ about the news.",
+    "answer": "are talking",
+    "options": [
+     "talk",
+     "are talking"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "Every year, Vietnam ___ rice to many countries.",
+    "answer": "exports",
+    "options": [
+     "exports",
+     "is exporting"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "grow → ___ (V-ing)",
+    "answer": "growing",
+    "key": "growing"
+   },
+   {
+    "type": "fill",
+    "sentence": "In the third ___ of 2026, GDP grew 9.95%.",
+    "answer": "quarter",
+    "key": "quarter"
+   },
+   {
+    "type": "order",
+    "sentence": "Vietnam's economy is growing fast this year.",
+    "vi": "Năm nay kinh tế Việt Nam đang tăng nhanh."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "money",
+      "tiền"
+     ],
+     [
+      "country",
+      "quốc gia"
+     ],
+     [
+      "economic",
+      "(thuộc) kinh tế"
+     ],
+     [
+      "fast",
+      "nhanh"
+     ],
+     [
+      "cup",
+      "cái cốc"
+     ]
+    ]
+   }
+  ],
+  "homework": {
+   "title": "Kể The Race như đang xảy ra – 1–2 phút",
+   "minutes": "1–2 phút",
+   "task": "Kể lại câu chuyện The Race ở thì hiện tại, như chị đang đứng xem ngoài đường. Dùng is/are + V-ing.",
+   "frame": [
+    {
+     "en": "It's five o'clock in San Francisco.",
+     "stress": "it's *five* o'*clock* in San Fran*cis*co.",
+     "vi": "Bây giờ là 5 giờ ở San Francisco."
+    },
+    {
+     "en": "Allen is riding his motorcycle.",
+     "stress": "*Al*len is *rid*ing his *mo*torcycle.",
+     "vi": "Allen đang đi xe máy."
+    },
+    {
+     "en": "A red sports car stops next to him.",
+     "stress": "a *red* *sports* car *stops* *next* to him.",
+     "vi": "Một chiếc xe thể thao màu đỏ dừng cạnh anh ấy."
+    },
+    {
+     "en": "The two drivers are waiting at the light.",
+     "stress": "the *two* *driv*ers are *wait*ing at the *light*.",
+     "vi": "Hai người lái xe đang chờ đèn."
+    }
+   ]
+  },
+  "pron": {
+   "book": "Ship or Sheep? – Unit 5 (tr. 19, A35–A42), Unit 13 (tr. 48, B20–B24)",
+   "sounds": [
+    {
+     "ipa": "/ʌ/",
+     "key": "cup",
+     "tip": "Mở miệng vừa, lưỡi thả ở giữa, âm ngắn gần giống “ă” trong tiếng Việt.",
+     "pairs": [
+      [
+       "cup",
+       "cap"
+      ],
+      [
+       "bug",
+       "bag"
+      ],
+      [
+       "much",
+       "match"
+      ],
+      [
+       "fun",
+       "fan"
+      ]
+     ],
+     "words": [
+      "money",
+      "country",
+      "budget",
+      "public",
+      "month"
+     ]
+    },
+    {
+     "ipa": "/ə/",
+     "key": "a camera",
+     "tip": "Âm YẾU, rất nhẹ và nhanh, nằm ở âm tiết không nhấn. Đọc nhẹ âm yếu thì âm nhấn mới nổi lên – đó là “nhạc” của tiếng Anh.",
+     "pairs": [],
+     "words": [
+      "about",
+      "per cent",
+      "statistics",
+      "police",
+      "today"
+     ]
+    }
+   ],
+   "stress": [
+    {
+     "word": "economy",
+     "mark": "e·*con*·o·my"
+    },
+    {
+     "word": "economic",
+     "mark": "e·co·*nom*·ic"
+    },
+    {
+     "word": "development",
+     "mark": "de·*vel*·op·ment"
+    },
+    {
+     "word": "statistics",
+     "mark": "sta·*tis*·tics"
+    },
+    {
+     "word": "quarter",
+     "mark": "*quar*·ter"
+    },
+    {
+     "word": "motorcycle",
+     "mark": "*mo*·tor·cy·cle"
+    }
+   ]
+  },
+  "listen": {
+   "title": "1.08 The Race – phần 1 (tuần 2)",
+   "folder": "Original English/1.08 The Race Lessons",
+   "steps": [
+    "Mở The Race Text.pdf, đọc một lần (có vài từ lóng – bỏ qua, không cần học).",
+    "Nghe The Race Vocab.mp3 (18 phút).",
+    "Nghe nửa đầu The Race MS.mp3 (khoảng 12 phút) – dừng và trả lời TO từng câu hỏi.",
+    "Nghe The Race Audio.mp3 (1,5 phút) 3 lần; để ý các động từ ở thì hiện tại: is riding, comes, looks.",
+    "Viết câu trả lời các câu hỏi bên dưới. Mỗi ngày nghe lại cả bộ 30–45 phút."
+   ],
+   "vocab": [
+    {
+     "word": "ride",
+     "ipa": "/raɪd/",
+     "vi": "đi, lái (xe máy, xe đạp)"
+    },
+    {
+     "word": "next to",
+     "ipa": "/ˈnekst tə/",
+     "vi": "bên cạnh"
+    },
+    {
+     "word": "sunglasses",
+     "ipa": "/ˈsʌnɡlɑːsɪz/",
+     "vi": "kính râm"
+    },
+    {
+     "word": "realize",
+     "ipa": "/ˈriːəlaɪz/",
+     "vi": "nhận ra"
+    },
+    {
+     "word": "race",
+     "ipa": "/reɪs/",
+     "vi": "cuộc đua; đua"
+    },
+    {
+     "word": "turn green",
+     "ipa": "/tɜːn ˈɡriːn/",
+     "vi": "(đèn) chuyển xanh"
+    }
+   ],
+   "questions": [
+    "What time is it in the story?",
+    "What is Allen riding?",
+    "Where does Allen stop?",
+    "What car pulls up next to him?",
+    "What does the other driver want to do?",
+    "When will the race start?"
+   ],
+   "summary_vi": "Năm giờ chiều, Allen đang đi xe máy trên một con phố ở San Francisco thì dừng lại ở đèn đỏ. Một chiếc xe thể thao màu đỏ đỗ ngay bên cạnh; người lái là một ngôi sao điện ảnh nổi tiếng. Người này thách Allen đua khi đèn chuyển xanh, và Allen nhận lời ngay. Cả câu chuyện được kể ở thì hiện tại, như đang diễn ra trước mắt người nghe.",
+   "phrases": [
+    {
+     "en": "come to a stop light",
+     "vi": "dừng lại ở đèn đỏ",
+     "ex": "The bus comes to a stop light."
+    },
+    {
+     "en": "pull up next to (someone)",
+     "vi": "(xe) tấp vào cạnh ai",
+     "ex": "A taxi pulls up next to me."
+    },
+    {
+     "en": "look over at (someone)",
+     "vi": "quay sang nhìn ai",
+     "ex": "She looks over at her colleague."
+    },
+    {
+     "en": "Let's race!",
+     "vi": "Đua nhé!"
+    },
+    {
+     "en": "You're on!",
+     "vi": "Được, chơi luôn! (nhận lời thách)"
+    }
+   ]
+  }
+ },
+ {
+  "id": "B04",
+  "order": 4,
+  "title": "Investors and factories",
+  "title_vi": "Nhà đầu tư và nhà máy (FDI)",
+  "topic": "Tuần 2 · The Race",
+  "level": "A1",
+  "minutes": 20,
+  "cover": "🏭",
+  "date": "2026-12-03",
+  "goals": [
+   "Phát âm: /s/ (sun) – /z/ (zoo); đuôi số nhiều /s/, /z/, /ɪz/",
+   "Ngữ pháp: số nhiều, How many / How much, There is / There are",
+   "Tin thật: FDI giải ngân 10 tháng 2026 đạt 24,08 tỷ USD (VietnamPlus/TTXVN, 11/2026)",
+   "Nghe: The Race – Mini-Story (tiếp), POV, bài gốc"
+  ],
+  "vocab": [
+   {
+    "word": "investor",
+    "vi": "nhà đầu tư",
+    "emoji": "🧑‍💼",
+    "ipa": "/ɪnˈvestə/",
+    "example": "Many investors come to Vietnam.",
+    "example_vi": "Nhiều nhà đầu tư đến Việt Nam.",
+    "stress": "in·*ves*·tor"
+   },
+   {
+    "word": "investment",
+    "vi": "khoản đầu tư, sự đầu tư",
+    "emoji": "💹",
+    "ipa": "/ɪnˈvestmənt/",
+    "example": "Foreign investment is rising.",
+    "example_vi": "Đầu tư nước ngoài đang tăng.",
+    "stress": "in·*vest*·ment"
+   },
+   {
+    "word": "foreign",
+    "vi": "nước ngoài",
+    "emoji": "🌐",
+    "ipa": "/ˈfɒrən/",
+    "example": "foreign direct investment (FDI)",
+    "example_vi": "đầu tư trực tiếp nước ngoài",
+    "stress": "*for*·eign"
+   },
+   {
+    "word": "factory",
+    "vi": "nhà máy (số nhiều: factories)",
+    "emoji": "🏭",
+    "ipa": "/ˈfæktri/",
+    "example": "There are many new factories.",
+    "example_vi": "Có nhiều nhà máy mới.",
+    "stress": "*fac*·to·ry"
+   },
+   {
+    "word": "project",
+    "vi": "dự án",
+    "emoji": "📋",
+    "ipa": "/ˈprɒdʒekt/",
+    "example": "The project is in Bac Ninh.",
+    "example_vi": "Dự án ở Bắc Ninh.",
+    "stress": "*pro*·ject"
+   },
+   {
+    "word": "billion",
+    "vi": "tỷ",
+    "emoji": "🔢",
+    "ipa": "/ˈbɪljən/",
+    "example": "twenty-four billion dollars",
+    "example_vi": "24 tỷ đô la",
+    "stress": "*bil*·lion"
+   },
+   {
+    "word": "registered",
+    "vi": "đã đăng ký",
+    "emoji": "📝",
+    "ipa": "/ˈredʒɪstəd/",
+    "example": "Registered investment was the highest since 2009.",
+    "example_vi": "Vốn đăng ký cao nhất kể từ năm 2009.",
+    "stress": "*reg*·is·tered"
+   },
+   {
+    "word": "since",
+    "vi": "kể từ",
+    "emoji": "⏱️",
+    "ipa": "/sɪns/",
+    "example": "the highest since 2009",
+    "example_vi": "cao nhất kể từ năm 2009"
+   },
+   {
+    "word": "put into",
+    "vi": "bỏ (vốn) vào",
+    "emoji": "📥",
+    "ipa": "/pʊt ˈɪntuː/",
+    "example": "Investors put 24 billion dollars into Vietnam.",
+    "example_vi": "Nhà đầu tư bỏ 24 tỷ USD vào Việt Nam."
+   }
+  ],
+  "text": {
+   "type": "reading",
+   "title": "Tin vắn: FDI 10 tháng năm 2026",
+   "lines": [
+    {
+     "en": "Vietnam is a good place for foreign investors.",
+     "vi": "Việt Nam là điểm đến tốt cho nhà đầu tư nước ngoài.",
+     "stress": "Viet*nam* is a *good* *place* for *for*eign in*ves*tors."
+    },
+    {
+     "en": "In the first ten months of 2026, foreign investors put 24.08 billion dollars into Vietnam.",
+     "vi": "Mười tháng đầu năm 2026, nhà đầu tư nước ngoài giải ngân 24,08 tỷ USD vào Việt Nam.",
+     "stress": "In the *first* *ten* *months* of *twen*ty *twen*ty-*six*, *for*eign in*ves*tors put *twen*ty-*four* point *oh* *eight* *bil*lion *dol*lars into Viet*nam*."
+    },
+    {
+     "en": "Most of the money went into factories.",
+     "vi": "Phần lớn số tiền đổ vào các nhà máy.",
+     "stress": "*Most* of the *mon*ey went into *fac*tories."
+    },
+    {
+     "en": "Registered investment was the highest since 2009.",
+     "vi": "Vốn đăng ký cao nhất kể từ năm 2009.",
+     "stress": "*Reg*istered in*vest*ment was the *high*est since *two* thousand and *nine*."
+    },
+    {
+     "en": "There are many new projects this year.",
+     "vi": "Năm nay có nhiều dự án mới.",
+     "stress": "There are *man*y *new* *pro*jects this *year*."
+    }
+   ]
+  },
+  "grammar": {
+   "pattern": "How many investors? · How much money? · There are many factories.",
+   "note_vi": "Danh từ đếm được có số nhiều: investor → investors, factory → factories. Đuôi -s đọc /s/ sau p, t, k (products), /z/ sau âm hữu thanh (investors), /ɪz/ sau s, z, ce (prices, services). Không đếm được: money, investment (nghĩa chung) – dùng How much. Đếm được – dùng How many. There is + số ít; There are + số nhiều.",
+   "examples": [
+    "How many investors came to Vietnam?",
+    "How much money did they invest?",
+    "There is a new factory in my town.",
+    "There are many new projects."
+   ]
+  },
+  "exercises": [
+   {
+    "type": "listen",
+    "say": "prize",
+    "options": [
+     "price",
+     "prize"
+    ],
+    "answer": 1,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "ice",
+    "options": [
+     "ice",
+     "eyes"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "investors – the -s sounds like…",
+    "q_vi": "Đuôi -s trong “investors” đọc là?",
+    "options": [
+     "/s/",
+     "/z/",
+     "/ɪz/"
+    ],
+    "answer": 1,
+    "keep_order": true,
+    "key": "investors /z/"
+   },
+   {
+    "type": "mcq",
+    "q": "products – the -s sounds like…",
+    "q_vi": "Đuôi -s trong “products” đọc là?",
+    "options": [
+     "/s/",
+     "/z/",
+     "/ɪz/"
+    ],
+    "answer": 0,
+    "keep_order": true,
+    "key": "products /s/"
+   },
+   {
+    "type": "mcq",
+    "q": "prices – the -es sounds like…",
+    "q_vi": "Đuôi -es trong “prices” đọc là?",
+    "options": [
+     "/s/",
+     "/z/",
+     "/ɪz/"
+    ],
+    "answer": 2,
+    "keep_order": true,
+    "key": "prices /ɪz/"
+   },
+   {
+    "type": "fill",
+    "sentence": "How ___ investors came to Vietnam?",
+    "answer": "many",
+    "options": [
+     "many",
+     "much"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "How ___ money did they invest?",
+    "answer": "much",
+    "options": [
+     "many",
+     "much"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "There ___ many new factories.",
+    "answer": "are",
+    "options": [
+     "is",
+     "are"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "one factory → two ___",
+    "answer": "factories",
+    "key": "factories"
+   },
+   {
+    "type": "listen",
+    "say": "twenty-four billion dollars",
+    "options": [
+     "$24 billion",
+     "$42 billion",
+     "$24 million"
+    ],
+    "answer": 0,
+    "key": "24 billion"
+   },
+   {
+    "type": "order",
+    "sentence": "Most of the money went into factories.",
+    "vi": "Phần lớn số tiền đổ vào các nhà máy."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "investor",
+      "nhà đầu tư"
+     ],
+     [
+      "factory",
+      "nhà máy"
+     ],
+     [
+      "foreign",
+      "nước ngoài"
+     ],
+     [
+      "billion",
+      "tỷ"
+     ]
+    ]
+   },
+   {
+    "type": "listen",
+    "say": "There are many new projects this year.",
+    "options": [
+     "There are many new projects this year.",
+     "There is a new project this year.",
+     "There are many new products this year."
+    ],
+    "answer": 0,
+    "key": "projects"
+   },
+   {
+    "type": "mcq",
+    "q": "services – the -es sounds like…",
+    "q_vi": "Đuôi -es trong “services” đọc là?",
+    "options": [
+     "/s/",
+     "/z/",
+     "/ɪz/"
+    ],
+    "answer": 2,
+    "key": "services /ɪz/",
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "q_vi": "Câu nào đúng?",
+    "options": [
+     "How much investors came?",
+     "How many investors came?",
+     "How many money did they invest?"
+    ],
+    "answer": 1,
+    "key": "How many investors"
+   },
+   {
+    "type": "fill",
+    "sentence": "one country → two ___",
+    "answer": "countries",
+    "key": "countries"
+   },
+   {
+    "type": "fill",
+    "sentence": "one person → two ___",
+    "answer": "people",
+    "key": "people"
+   },
+   {
+    "type": "fill",
+    "sentence": "There ___ a lot of money in this project.",
+    "answer": "is",
+    "options": [
+     "is",
+     "are"
+    ]
+   },
+   {
+    "type": "order",
+    "sentence": "Registered investment was the highest since 2009.",
+    "vi": "Vốn đăng ký cao nhất kể từ năm 2009."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "product",
+      "sản phẩm"
+     ],
+     [
+      "service",
+      "dịch vụ"
+     ],
+     [
+      "project",
+      "dự án"
+     ],
+     [
+      "investment",
+      "khoản đầu tư"
+     ],
+     [
+      "sun",
+      "mặt trời"
+     ]
+    ]
+   }
+  ],
+  "homework": {
+   "title": "“Vietnam's economy in numbers” – 1–2 phút",
+   "minutes": "1–2 phút",
+   "task": "Nói về kinh tế Việt Nam năm 2026 bằng các con số GDP và FDI, kết thúc bằng một câu ý kiến của chị.",
+   "frame": [
+    {
+     "en": "Vietnam's GDP grew 9.95 per cent in the third quarter of 2026.",
+     "stress": "Viet*nam*'s G D *P* *grew* *nine* point *nine* *five* per *cent* in the *third* *quar*ter.",
+     "vi": "GDP Việt Nam tăng 9,95% trong quý III/2026."
+    },
+    {
+     "en": "In ten months, foreign investors put 24 billion dollars into Vietnam.",
+     "stress": "in *ten* *months*, *for*eign in*ves*tors put *twen*ty-*four* *bil*lion *dol*lars into Viet*nam*.",
+     "vi": "Trong 10 tháng, nhà đầu tư nước ngoài giải ngân 24 tỷ USD vào Việt Nam."
+    },
+    {
+     "en": "Most of the money went into factories.",
+     "stress": "*most* of the *mon*ey went into *fac*tories.",
+     "vi": "Phần lớn số tiền đổ vào nhà máy."
+    },
+    {
+     "en": "I think FDI is good for Vietnam because …",
+     "stress": "I *think* F D *I* is *good* for Viet*nam* be*cause* …",
+     "vi": "Tôi nghĩ FDI tốt cho Việt Nam vì …"
+    }
+   ]
+  },
+  "pron": {
+   "book": "Ship or Sheep? – Unit 30 (tr. 107, C21–C25), Unit 31 (tr. 110, C26–C31)",
+   "sounds": [
+    {
+     "ipa": "/s/",
+     "key": "sun",
+     "tip": "Đầu lưỡi gần lợi trên, thổi hơi qua khe hẹp, cổ họng KHÔNG rung.",
+     "pairs": [
+      [
+       "price",
+       "prize"
+      ],
+      [
+       "ice",
+       "eyes"
+      ],
+      [
+       "bus",
+       "buzz"
+      ],
+      [
+       "place",
+       "plays"
+      ]
+     ],
+     "words": [
+      "since",
+      "cost",
+      "sales",
+      "services",
+      "most"
+     ]
+    },
+    {
+     "ipa": "/z/",
+     "key": "zoo",
+     "tip": "Như /s/ nhưng cổ họng RUNG – đặt tay lên cổ để kiểm tra.",
+     "pairs": [
+      [
+       "zip",
+       "sip"
+      ],
+      [
+       "lose",
+       "loose"
+      ]
+     ],
+     "words": [
+      "zero",
+      "business",
+      "does",
+      "is",
+      "was"
+     ]
+    },
+    {
+     "ipa": "-s / -es",
+     "key": "/s/ · /z/ · /ɪz/",
+     "tip": "/s/ sau p, t, k, f · /z/ sau âm hữu thanh · /ɪz/ sau s, z, sh, ch, ce, ge. Người Việt hay bỏ âm này – luôn đọc rõ.",
+     "pairs": [],
+     "words": [
+      "projects (/s/)",
+      "products (/s/)",
+      "investors (/z/)",
+      "factories (/z/)",
+      "prices (/ɪz/)",
+      "services (/ɪz/)"
+     ]
+    }
+   ],
+   "stress": [
+    {
+     "word": "investor",
+     "mark": "in·*ves*·tor"
+    },
+    {
+     "word": "investment",
+     "mark": "in·*vest*·ment"
+    },
+    {
+     "word": "factory",
+     "mark": "*fac*·to·ry"
+    },
+    {
+     "word": "project",
+     "mark": "*pro*·ject"
+    },
+    {
+     "word": "foreign",
+     "mark": "*for*·eign"
+    },
+    {
+     "word": "registered",
+     "mark": "*reg*·is·tered"
+    }
+   ]
+  },
+  "listen": {
+   "title": "1.08 The Race – phần 2 (tuần 2)",
+   "folder": "Original English/1.08 The Race Lessons",
+   "steps": [
+    "Nghe lại The Race Audio.mp3 (1,5 phút) một lần.",
+    "Nghe nửa sau The Race MS.mp3 – trả lời TO từng câu hỏi.",
+    "Nghe The Race POV.mp3 (7 phút): cùng câu chuyện được kể ở thì khác – để ý xem đổi thế nào, không cần học quy tắc.",
+    "Nghe Audio thêm 2 lần và nói đuổi theo (shadowing).",
+    "Viết câu trả lời các câu hỏi bên dưới. Mỗi ngày nghe lại cả bộ 30–45 phút."
+   ],
+   "vocab": [
+    {
+     "word": "rev the engine",
+     "ipa": "/rev ði ˈendʒɪn/",
+     "vi": "rồ ga, nẹt pô"
+    },
+    {
+     "word": "suddenly",
+     "ipa": "/ˈsʌdnli/",
+     "vi": "bỗng nhiên"
+    },
+    {
+     "word": "zoom",
+     "ipa": "/zuːm/",
+     "vi": "lao vút đi"
+    },
+    {
+     "word": "win",
+     "ipa": "/wɪn/",
+     "vi": "thắng (win → won)"
+    },
+    {
+     "word": "appear",
+     "ipa": "/əˈpɪə/",
+     "vi": "xuất hiện"
+    },
+    {
+     "word": "police",
+     "ipa": "/pəˈliːs/",
+     "vi": "cảnh sát"
+    },
+    {
+     "word": "winner",
+     "ipa": "/ˈwɪnə/",
+     "vi": "người thắng cuộc"
+    },
+    {
+     "word": "laugh",
+     "ipa": "/lɑːf/",
+     "vi": "cười to"
+    }
+   ],
+   "questions": [
+    "Who is winning at first?",
+    "What appears behind the red car?",
+    "What do the police do?",
+    "Who is the winner?",
+    "In the POV story, which tense do you hear: present or past?",
+    "Tell the ending of the story in the past in two sentences."
+   ],
+   "summary_vi": "Đèn chuyển xanh, hai người phóng đi với tốc độ tối đa và chiếc xe đỏ dẫn trước. Bất ngờ, cảnh sát xuất hiện phía sau và bắt chiếc xe đỏ tấp vào lề. Allen vụt qua, vừa cười vừa trêu, và trở thành người thắng cuộc. Bài POV kể lại đúng câu chuyện này ở thì khác, giúp chị nghe ra sự khác nhau giữa hiện tại và quá khứ mà không cần học quy tắc.",
+   "phrases": [
+    {
+     "en": "take off",
+     "vi": "phóng đi, cất cánh",
+     "ex": "The cars took off when the light turned green."
+    },
+    {
+     "en": "at top speed",
+     "vi": "với tốc độ tối đa"
+    },
+    {
+     "en": "pull (someone) over",
+     "vi": "(cảnh sát) bắt ai tấp vào lề",
+     "ex": "The police pulled him over."
+    },
+    {
+     "en": "zoom past (someone)",
+     "vi": "vụt qua ai"
+    },
+    {
+     "en": "Better luck next time!",
+     "vi": "Lần sau may mắn hơn nhé!"
+    }
+   ]
+  }
+ },
+ {
+  "id": "B05",
+  "order": 5,
+  "title": "Hanoi and Vietnam",
+  "title_vi": "Hà Nội và cả nước: so sánh",
+  "topic": "Tuần 3 · Drag",
+  "level": "A1",
+  "minutes": 20,
+  "cover": "🏙️",
+  "date": "2026-12-03",
+  "goals": [
+   "Phát âm: /θ/ (think, three, growth) – /ð/ (the, than); làm lại Test A Section 1",
+   "Ngữ pháp: so sánh hơn và so sánh nhất",
+   "Tin thật: GRDP Hà Nội quý III/2026 tăng 10,02% (VietNamNet, 10/2026), cả nước 9,95%",
+   "Nghe: Original English 1.05 Drag – Text, Vocab, Mini-Story A"
+  ],
+  "vocab": [
+   {
+    "word": "third",
+    "vi": "thứ ba",
+    "emoji": "🥉",
+    "ipa": "/θɜːd/",
+    "example": "the third quarter",
+    "example_vi": "quý III"
+   },
+   {
+    "word": "growth",
+    "vi": "sự tăng trưởng",
+    "emoji": "📈",
+    "ipa": "/ɡrəʊθ/",
+    "example": "Hanoi's growth was 10.02 per cent.",
+    "example_vi": "Tăng trưởng của Hà Nội là 10,02%."
+   },
+   {
+    "word": "than",
+    "vi": "hơn (dùng trong so sánh; âm /ð/)",
+    "emoji": "⚖️",
+    "ipa": "/ðæn/",
+    "example": "Hanoi grew faster than the country.",
+    "example_vi": "Hà Nội tăng nhanh hơn cả nước."
+   },
+   {
+    "word": "capital city",
+    "vi": "thủ đô",
+    "emoji": "🏙️",
+    "ipa": "/ˈkæpɪtl ˈsɪti/",
+    "example": "Hanoi is the capital city.",
+    "example_vi": "Hà Nội là thủ đô.",
+    "stress": "*cap*·i·tal *ci*·ty"
+   },
+   {
+    "word": "faster",
+    "vi": "nhanh hơn (fast → faster → the fastest)",
+    "emoji": "⚡",
+    "ipa": "/ˈfɑːstə/",
+    "example": "Hanoi grew faster.",
+    "example_vi": "Hà Nội tăng nhanh hơn.",
+    "stress": "*fast*·er"
+   },
+   {
+    "word": "whole",
+    "vi": "toàn bộ, cả",
+    "emoji": "🌐",
+    "ipa": "/həʊl/",
+    "example": "The whole country grew 9.95 per cent.",
+    "example_vi": "Cả nước tăng 9,95%."
+   },
+   {
+    "word": "services",
+    "vi": "dịch vụ",
+    "emoji": "🛎️",
+    "ipa": "/ˈsɜːvɪsɪz/",
+    "example": "Services are about two-thirds of Hanoi's economy.",
+    "example_vi": "Dịch vụ chiếm khoảng 2/3 kinh tế Hà Nội.",
+    "stress": "*ser*·vi·ces"
+   },
+   {
+    "word": "two-thirds",
+    "vi": "hai phần ba",
+    "emoji": "🥧",
+    "ipa": "/ˌtuː ˈθɜːdz/",
+    "example": "about two-thirds of the economy",
+    "example_vi": "khoảng hai phần ba nền kinh tế"
+   },
+   {
+    "word": "the biggest",
+    "vi": "lớn nhất",
+    "emoji": "🏆",
+    "ipa": "/ðə ˈbɪɡɪst/",
+    "example": "the biggest part of Hanoi's economy",
+    "example_vi": "phần lớn nhất của kinh tế Hà Nội"
+   }
+  ],
+  "text": {
+   "type": "reading",
+   "title": "Hanoi and Vietnam",
+   "lines": [
+    {
+     "en": "Hanoi is the capital city of Vietnam.",
+     "vi": "Hà Nội là thủ đô của Việt Nam.",
+     "stress": "Ha*noi* is the *cap*ital *ci*ty of Viet*nam*."
+    },
+    {
+     "en": "In the third quarter of 2026, Hanoi's economy grew 10.02 per cent.",
+     "vi": "Quý III năm 2026, kinh tế Hà Nội tăng 10,02%.",
+     "stress": "In the *third* *quar*ter of *twen*ty *twen*ty-*six*, Ha*noi*'s e*con*omy *grew* *ten* point *oh* *two* per *cent*."
+    },
+    {
+     "en": "The whole country grew 9.95 per cent.",
+     "vi": "Cả nước tăng 9,95%.",
+     "stress": "The *whole* *coun*try *grew* *nine* point *nine* *five* per *cent*."
+    },
+    {
+     "en": "So Hanoi grew a little faster than the country.",
+     "vi": "Vậy Hà Nội tăng nhanh hơn cả nước một chút.",
+     "stress": "So Ha*noi* grew a *lit*tle *fast*er than the *coun*try."
+    },
+    {
+     "en": "Services are about two-thirds of Hanoi's economy.",
+     "vi": "Dịch vụ chiếm khoảng hai phần ba nền kinh tế Hà Nội.",
+     "stress": "*Ser*vices are a*bout* *two*-*thirds* of Ha*noi*'s e*con*omy."
+    },
+    {
+     "en": "I think Hanoi can grow even faster.",
+     "vi": "Tôi nghĩ Hà Nội còn có thể tăng nhanh hơn nữa.",
+     "stress": "I *think* Ha*noi* can grow *e*ven *fast*er."
+    }
+   ]
+  },
+  "grammar": {
+   "pattern": "faster than · higher than · more expensive than · the highest",
+   "note_vi": "Tính từ ngắn: thêm -er … than (fast → faster than) và the …-est (the fastest). Tính từ dài: more … than (more expensive than), the most … (the most important). Bất quy tắc: good → better → the best; big → bigger → the biggest.",
+   "examples": [
+    "Hanoi grew faster than the country.",
+    "10.02 per cent is higher than 9.95 per cent.",
+    "Housing in Hanoi is more expensive than in my hometown.",
+    "This is the highest growth this year."
+   ]
+  },
+  "exercises": [
+   {
+    "type": "listen",
+    "say": "think",
+    "options": [
+     "think",
+     "sink"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "listen",
+    "say": "three",
+    "options": [
+     "three",
+     "tree"
+    ],
+    "answer": 0,
+    "keep_order": true
+   },
+   {
+    "type": "mcq",
+    "q": "Which word starts with the sound /ð/?",
+    "q_vi": "Từ nào bắt đầu bằng âm /ð/?",
+    "options": [
+     "the",
+     "think",
+     "three"
+    ],
+    "answer": 0,
+    "key": "the /ð/"
+   },
+   {
+    "type": "listen",
+    "say": "ten point zero two per cent",
+    "options": [
+     "10.02%",
+     "10.20%",
+     "12.02%"
+    ],
+    "answer": 0,
+    "key": "10.02%"
+   },
+   {
+    "type": "fill",
+    "sentence": "Hanoi grew ___ than the country.",
+    "answer": "faster",
+    "options": [
+     "fast",
+     "faster",
+     "fastest"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "10.02% is ___ than 9.95%.",
+    "answer": "higher",
+    "options": [
+     "higher",
+     "highest"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "9.95% is the ___ of these three numbers: 8%, 9.01%, 9.95%.",
+    "answer": "highest",
+    "options": [
+     "higher",
+     "highest"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "big → ___ (so sánh hơn)",
+    "answer": "bigger",
+    "key": "bigger"
+   },
+   {
+    "type": "order",
+    "sentence": "Hanoi grew a little faster than the country.",
+    "vi": "Hà Nội tăng nhanh hơn cả nước một chút."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "think",
+      "nghĩ"
+     ],
+     [
+      "third",
+      "thứ ba"
+     ],
+     [
+      "wealth",
+      "của cải"
+     ],
+     [
+      "capital city",
+      "thủ đô"
+     ]
+    ]
+   },
+   {
+    "type": "spell",
+    "prompt": "📈",
+    "say": "growth",
+    "answer": "growth",
+    "hint": "sự tăng trưởng"
+   },
+   {
+    "type": "listen",
+    "say": "Hanoi grew a little faster than the country.",
+    "options": [
+     "Hanoi grew a little faster than the country.",
+     "Hanoi grew as fast as the country.",
+     "Hanoi grew a little slower than the country."
+    ],
+    "answer": 0,
+    "key": "faster than"
+   },
+   {
+    "type": "mcq",
+    "q": "Which sentence is correct?",
+    "q_vi": "Câu nào đúng?",
+    "options": [
+     "Hanoi is more bigger than my town.",
+     "Hanoi is bigger than my town.",
+     "Hanoi is biggest than my town."
+    ],
+    "answer": 1,
+    "key": "bigger than"
+   },
+   {
+    "type": "fill",
+    "sentence": "Housing in Hanoi is ___ expensive than in my hometown.",
+    "answer": "more",
+    "options": [
+     "more",
+     "most"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "This is the ___ important problem.",
+    "answer": "most",
+    "options": [
+     "more",
+     "most"
+    ]
+   },
+   {
+    "type": "fill",
+    "sentence": "good → ___ (so sánh hơn)",
+    "answer": "better",
+    "key": "better"
+   },
+   {
+    "type": "fill",
+    "sentence": "high → the ___ (so sánh nhất)",
+    "answer": "highest",
+    "key": "highest"
+   },
+   {
+    "type": "mcq",
+    "q": "Which word has the sound /θ/?",
+    "q_vi": "Từ nào có âm /θ/?",
+    "options": [
+     "mother",
+     "growth",
+     "the"
+    ],
+    "answer": 1,
+    "key": "growth /θ/"
+   },
+   {
+    "type": "order",
+    "sentence": "Services are about two-thirds of Hanoi's economy.",
+    "vi": "Dịch vụ chiếm khoảng hai phần ba kinh tế Hà Nội."
+   },
+   {
+    "type": "match",
+    "pairs": [
+     [
+      "three",
+      "số 3"
+     ],
+     [
+      "mother",
+      "mẹ"
+     ],
+     [
+      "share",
+      "tỷ trọng"
+     ],
+     [
+      "faster",
+      "nhanh hơn"
+     ],
+     [
+      "highest",
+      "cao nhất"
+     ]
+    ]
+   }
+  ],
+  "homework": {
+   "title": "“Hanoi and Vietnam” – 1–2 phút + thu lại “About me”",
+   "minutes": "1–2 phút",
+   "task": "So sánh tăng trưởng của Hà Nội và cả nước, dùng ít nhất 3 câu so sánh.",
+   "frame": [
+    {
+     "en": "Hanoi is the capital city of Vietnam.",
+     "stress": "Ha*noi* is the *cap*ital *ci*ty of Viet*nam*.",
+     "vi": "Hà Nội là thủ đô của Việt Nam."
+    },
+    {
+     "en": "In the third quarter, Hanoi's economy grew 10.02 per cent.",
+     "stress": "in the *third* *quar*ter, Ha*noi*'s e*con*omy *grew* *ten* point *oh* *two* per *cent*.",
+     "vi": "Quý III, kinh tế Hà Nội tăng 10,02%."
+    },
+    {
+     "en": "That is faster than the whole country.",
+     "stress": "*that* is *fast*er than the *whole* *coun*try.",
+     "vi": "Như vậy nhanh hơn cả nước."
+    },
+    {
+     "en": "Services are the biggest part of Hanoi's economy.",
+     "stress": "*ser*vices are the *big*gest *part* of Ha*noi*'s e*con*omy.",
+     "vi": "Dịch vụ là phần lớn nhất của kinh tế Hà Nội."
+    }
+   ]
+  },
+  "pron": {
+   "book": "Ship or Sheep? – Unit 42 (tr. 151, D24–D34), Unit 43 (tr. 155, D35–D43), làm lại Test A (track A2)",
+   "sounds": [
+    {
+     "ipa": "/θ/",
+     "key": "think",
+     "tip": "Đặt đầu lưỡi giữa hai hàm răng, thổi hơi ra, KHÔNG rung. Không đọc thành “t” hay “s”.",
+     "pairs": [
+      [
+       "think",
+       "sink"
+      ],
+      [
+       "three",
+       "tree"
+      ],
+      [
+       "thank",
+       "tank"
+      ],
+      [
+       "path",
+       "pass"
+      ]
+     ],
+     "words": [
+      "growth",
+      "third",
+      "thirty",
+      "wealth",
+      "month"
+     ]
+    },
+    {
+     "ipa": "/ð/",
+     "key": "the",
+     "tip": "Vị trí lưỡi như /θ/ nhưng cổ họng RUNG. Không đọc thành “d” hay “z”.",
+     "pairs": [
+      [
+       "they",
+       "day"
+      ],
+      [
+       "then",
+       "den"
+      ],
+      [
+       "though",
+       "dough"
+      ]
+     ],
+     "words": [
+      "the",
+      "than",
+      "that",
+      "there",
+      "mother"
+     ]
+    }
+   ],
+   "stress": [
+    {
+     "word": "capital",
+     "mark": "*cap*·i·tal"
+    },
+    {
+     "word": "faster",
+     "mark": "*fast*·er"
+    },
+    {
+     "word": "biggest",
+     "mark": "*big*·gest"
+    },
+    {
+     "word": "services",
+     "mark": "*ser*·vi·ces"
+    },
+    {
+     "word": "economy",
+     "mark": "e·*con*·o·my"
+    },
+    {
+     "word": "Hanoi",
+     "mark": "Ha·*noi*"
+    }
+   ]
+  },
+  "listen": {
+   "title": "1.05 Drag (tuần 3)",
+   "folder": "Original English/1.05 Drag",
+   "steps": [
+    "Mở Drag.pdf, đọc một lần: đây là lá thư gửi chuyên mục tư vấn “Dear Abby” về một công ty gia đình.",
+    "Nghe Drag Vocab.mp3 (15 phút).",
+    "Nghe Drag MS-A.mp3 (16 phút) – dừng và trả lời TO từng câu hỏi.",
+    "Nghe Drag Audio.mp3 (2,5 phút) 3 lần. Drag MS-B.mp3 để dành cho buổi 6.",
+    "Viết câu trả lời các câu hỏi bên dưới. Mỗi ngày nghe lại cả bộ 30–45 phút."
+   ],
+   "vocab": [
+    {
+     "word": "family business",
+     "ipa": "/ˈfæməli ˈbɪznəs/",
+     "vi": "công ty gia đình"
+    },
+    {
+     "word": "respect",
+     "ipa": "/rɪˈspekt/",
+     "vi": "tôn trọng"
+    },
+    {
+     "word": "salary",
+     "ipa": "/ˈsæləri/",
+     "vi": "lương"
+    },
+    {
+     "word": "payment",
+     "ipa": "/ˈpeɪmənt/",
+     "vi": "khoản thanh toán"
+    },
+    {
+     "word": "workload",
+     "ipa": "/ˈwɜːkləʊd/",
+     "vi": "khối lượng công việc"
+    },
+    {
+     "word": "retire",
+     "ipa": "/rɪˈtaɪə/",
+     "vi": "nghỉ hưu"
+    },
+    {
+     "word": "paperwork",
+     "ipa": "/ˈpeɪpəwɜːk/",
+     "vi": "giấy tờ, việc văn phòng"
+    },
+    {
+     "word": "expenses",
+     "ipa": "/ɪkˈspensɪz/",
+     "vi": "chi phí"
+    },
+    {
+     "word": "fairness",
+     "ipa": "/ˈfeənəs/",
+     "vi": "sự công bằng"
+    },
+    {
+     "word": "buy-out",
+     "ipa": "/ˈbaɪ aʊt/",
+     "vi": "việc mua lại (công ty)"
+    }
+   ],
+   "questions": [
+    "Who wrote the letter?",
+    "What did the two sisters buy from their mother, and when?",
+    "How old is their mother now?",
+    "What does the mother still get from the business every month?",
+    "Why doesn't the mother want to retire?",
+    "What is happening to the business expenses?"
+   ],
+   "summary_vi": "Đây là lá thư của hai chị em gửi chuyên mục tư vấn “Dear Abby”. Hai mươi năm trước, họ mua lại công việc kinh doanh của mẹ và sắp trả xong tiền. Người mẹ nay đã cao tuổi, làm rất ít việc nhưng vẫn nhận lương từ công ty, ngoài khoản tiền bán lại công ty. Chi phí kinh doanh tăng mạnh nên hai chị em muốn mẹ thôi nhận lương, nhưng ngại nói vì sợ mẹ buồn, nên viết thư xin lời khuyên.",
+   "phrases": [
+    {
+     "en": "get along well",
+     "vi": "hoà thuận với nhau",
+     "ex": "My colleagues and I get along well."
+    },
+    {
+     "en": "pay off (a loan)",
+     "vi": "trả hết (khoản vay)",
+     "ex": "We will pay off the loan in two years."
+    },
+    {
+     "en": "draw a salary",
+     "vi": "nhận lương",
+     "ex": "She still draws a salary from the company."
+    },
+    {
+     "en": "above and beyond",
+     "vi": "ngoài ra, vượt trên",
+     "ex": "a bonus above and beyond the salary"
+    },
+    {
+     "en": "go through the roof",
+     "vi": "tăng vọt",
+     "ex": "Housing prices are going through the roof."
+    },
+    {
+     "en": "on top of",
+     "vi": "cộng thêm vào",
+     "ex": "on top of the monthly payment"
+    }
+   ]
+  }
+ }
+]</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEARNER=JSON.parse($('#learner-data').textContent);
+const LESSONS=JSON.parse($('#lessons-data').textContent);
+const app=$('#app');
+if(LEARNER.kid_mode)document.documentElement.classList.add('kid');
+const RATE=LEARNER.kid_mode?0.8:0.95;
+const topics=[...new Set(LESSONS.map(l=>l.topic))];
+const stars=p=>p==null?0:p>=90?3:p>=70?2:p>=40?1:0;
+const LB=Object.assign({lesson:'Bài',power:'Tiến độ',challenge:'Thử thách',start:'Bắt đầu thử thách 🚀',new:'Mới',review:'Ôn tập',results:'Kết quả',lessons:'Bài học'},LEARNER.labels||{});
+const MASCOT=($('#mascot')?.innerHTML||'').trim();
+const mascot=(cls='')=>MASCOT.startsWith('<svg')?`<button class="mascot ${cls}" type="button" aria-label="${esc(LEARNER.mascot_name||'Mascot')}">${MASCOT}</button>`:'';
+document.addEventListener('click',e=>{const m=e.target.closest('.mascot');if(m){m.classList.toggle('alt');if(LEARNER.mascot_say)speak(LEARNER.mascot_say)}});
+const slug=id=>'bai-'+String(id).toLowerCase().replace(/[^a-z0-9-]/g,'-');
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${today()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- speech ---------- */
+let tts=null;
+const ACCENT=LEARNER.accent||'en-US';
+let VOICE=null,VOICES=[];
+const VKEY='eng-voice';let VPREF='';try{VPREF=localStorage.getItem(VKEY)||''}catch(e){}
+const CLAUDE_VOICES=[['buttery','ấm, tự nhiên'],['rounded','trầm, chậm rãi'],['airy','nhẹ, trong'],['glassy','rõ, sáng']];
+function rankVoice(v){const n=v.name,l=v.lang.replace('_','-').toLowerCase();let s=0;
+  if(/natural|neural|online/i.test(n))s+=60;if(/premium|enhanced|siri/i.test(n))s+=45;if(/google (us|uk) english/i.test(n))s+=30;
+  if(/aria|jenny|ava|guy|michelle|emma|brian|andrew|libby|sonia|ryan|allison|samantha|daniel/i.test(n))s+=10;if(l===ACCENT.toLowerCase())s+=8;
+  if(/zira|david|fred|albert|bad news|bells|boing|bubbles|cellos|jester|organ|trinoids|whisper|zarvox|wobble|superstar|grandma|grandpa|rocko|shelley|reed|sandy|eddy|flo/i.test(n))s-=40;return s}
+const MALE=/\b(guy|andrew|brian|christopher|eric|roger|steffan|davis|tony|jason|alex|tom|aaron|evan|nathan|mark|james|david)\b/i;
+function defaultVoice(){const us=VOICES.filter(v=>v.lang.replace('_','-').toLowerCase()==='en-us');return us.find(v=>MALE.test(v.name)&&rankVoice(v)>0)||us.find(v=>MALE.test(v.name))||us[0]||VOICES[0]||null}
+function pickVoice(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>rankVoice(b)-rankVoice(a));
+  VOICE=VOICES.find(v=>'b:'+v.name===VPREF)||defaultVoice();fillVoices()}catch(e){}}
+try{pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+function useClaude(){return !!tts&&(VPREF.startsWith('c:')||(VPREF===''&&!VOICE))}
+function speak(text){
+  if(useClaude()){const v=VPREF.startsWith('c:')?VPREF.slice(2):'buttery';tts.speak(String(text),{language:'en',rate:RATE,voice:v}).catch(()=>browserSpeak(text));return}
+  browserSpeak(text);
+}
+function browserSpeak(text){
+  try{const u=new SpeechSynthesisUtterance(String(text));const v=VOICES.find(x=>'b:'+x.name===VPREF)||VOICE;if(v){u.voice=v;u.lang=v.lang}else u.lang=ACCENT;
+    u.rate=RATE;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+function fillVoices(){
+  const opts=[...(tts?CLAUDE_VOICES.map(([k,d])=>[`c:${k}`,`Claude · ${k} (${d})`]):[]),...VOICES.map(v=>[`b:${v.name}`,`${v.name.replace(/Microsoft |Google /,'')} · ${v.lang}${MALE.test(v.name)?' · nam':''}`])];
+  const cur=VPREF||(VOICE?'b:'+VOICE.name:(tts?'c:buttery':''));
+  document.querySelectorAll('.vsel').forEach(sel=>{sel.innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)}</option>`).join('')||'<option>Giọng mặc định</option>';
+    sel.onchange=()=>{VPREF=sel.value;try{localStorage.setItem(VKEY,VPREF)}catch(e){}speak('Welcome to Growth English. Let\'s practise together.')}});
+}
+
+/* ---------- results store: localStorage + Claude db + Google Sheet ---------- */
+const KEY='eng-results-'+norm(LEARNER.name||'learner').replace(/ /g,'-');
+let RESULTS=[];
+try{RESULTS=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let db=null,downloads=null,syncNote='',dict=null,dictCur=null;
+const HWKEY=KEY+'-hw';let HW=[];try{HW=JSON.parse(localStorage.getItem(HWKEY)||'[]')}catch(e){}
+const saveHwLocal=()=>{try{localStorage.setItem(HWKEY,JSON.stringify(HW))}catch(e){}};
+async function saveHw(rec){HW.push(rec);saveHwLocal();if(db){try{await db.collection('homework').doc(rec.id).set(rec);rec.synced=true}catch(e){}}}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(RESULTS))}catch(e){}};
+function mergeResults(list){
+  const seen=new Set(RESULTS.map(r=>r.id));let added=0;
+  for(const r of list){if(r&&r.id&&!seen.has(r.id)){RESULTS.push(r);seen.add(r.id);added++}}
+  RESULTS.sort((a,b)=>String(a.ts).localeCompare(String(b.ts)));
+  if(added)saveLocal();return added;
+}
+async function pushDb(rec){if(!db)return false;try{await db.collection('results').doc(rec.id).set(rec);return true}catch(e){return false}}
+function pushSheet(rec){
+  const url=LEARNER.sheet_endpoint;if(!url||!/^https:\/\//.test(url))return;
+  try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}
+}
+async function record(rec){
+  RESULTS.push(rec);saveLocal();pushSheet(rec);
+  rec.synced=await pushDb(rec);
+}
+(async()=>{
+  if(!(window.claude&&claude.use))return;
+  try{tts=await claude.use('tts')}catch(e){}
+  fillVoices();
+  try{downloads=await claude.use('downloads')}catch(e){}
+  try{dict=await claude.use('dictation')}catch(e){}
+  if(dict){try{dict.onPartial(({text})=>dictCur&&dictCur.partial&&dictCur.partial(text));dict.onFinal(({text})=>dictCur&&dictCur.final&&dictCur.final(text));
+    dict.onState(({state})=>{const c=dictCur;if(c&&c.state)c.state(state);if(state==='idle'&&c){dictCur=null;if(c.done)c.done()}});document.documentElement.classList.add('has-mic')}catch(e){dict=null}}
+  try{db=await claude.use('db')}catch(e){}
+  if(!db)return;
+  try{
+    const snap=await db.collection('results').orderBy('ts').limit(1000).get();
+    const remote=snap.docs.map(d=>d.data());const ids=new Set(remote.map(r=>r.id));
+    const added=mergeResults(remote);
+    for(const r of RESULTS.filter(r=>!ids.has(r.id))){await pushDb(r)}
+    syncNote='Kết quả đã đồng bộ, Claude có thể đọc để cập nhật file Excel.';
+    let addedHw=0;
+    try{const s2=await db.collection('homework').orderBy('ts').limit(500).get();const rem=s2.docs.map(d=>d.data());const seen=new Set(HW.map(r=>r.id));
+      for(const r of rem){if(r&&r.id&&!seen.has(r.id)){HW.push(r);seen.add(r.id);addedHw++}}const rids=new Set(rem.map(r=>r&&r.id));
+      for(const r of HW.filter(r=>!rids.has(r.id))){try{await db.collection('homework').doc(r.id).set(r)}catch(e){}}if(addedHw)saveHwLocal()}catch(e){}
+    if(added||addedHw)route();else{const n=$('#sync');if(n)n.textContent=syncNote}
+  }catch(e){}
+})();
+
+/* ---------- stats ---------- */
+const lessonRuns=id=>RESULTS.filter(r=>r.lesson_id===id&&r.mode==='lesson');
+const best=id=>{const r=lessonRuns(id);return r.length?Math.max(...r.map(x=>x.percent)):null};
+function overall(){
+  const runs=RESULTS.filter(r=>r.mode==='lesson');
+  const done=LESSONS.filter(l=>best(l.id)!=null).length;
+  const avg=RESULTS.length?Math.round(RESULTS.reduce((s,r)=>s+r.percent,0)/RESULTS.length):0;
+  const days=[...new Set(RESULTS.map(r=>r.date))].sort();
+  let streak=0;{let d=new Date();const p=n=>String(n).padStart(2,'0');const f=x=>`${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}`;
+    if(!days.includes(f(d)))d.setDate(d.getDate()-1);while(days.includes(f(d))){streak++;d.setDate(d.getDate()-1)}}
+  const mins=Math.round(RESULTS.reduce((s,r)=>s+(r.seconds||0),0)/60);
+  return{runs:runs.length,done,avg,streak,mins};
+}
+function weakWords(){
+  const c={};for(const r of RESULTS)for(const w of (r.wrong||[]))c[w]=(c[w]||0)+1;
+  for(const r of RESULTS.filter(r=>r.mode==='review'))for(const w of (r.right||[]))if(c[w])c[w]=Math.max(0,c[w]-1);
+  return Object.entries(c).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);
+}
+
+/* ---------- router ---------- */
+function route(){render();fillVoices()}
+function render(){
+  const h=location.hash.slice(1);
+  window.scrollTo(0,0);
+  if(h==='on-tap')return review();
+  if(h==='ket-qua')return results();
+  const l=LESSONS.find(x=>slug(x.id)===h);
+  if(l)return lesson(l);
+  home();
+}
+addEventListener('hashchange',route);
+
+function header(){
+  return `<div class="top"><div class="brand">${mascot()}<div><h1>${esc(LEARNER.site_title||'English with '+(LEARNER.name||'me'))}</h1>
+  <p class="muted" style="margin:0">Chào ${esc(LEARNER.name||'bạn')}! ${LEARNER.goal?'<b class="goal">'+esc(LEARNER.goal)+'</b>':''}</p></div></div>
+  <div class="navbox"><nav class="nav"><a href="#">${esc(LB.lessons)}</a><a href="#on-tap">${esc(LB.review)}</a><a href="#ket-qua">${esc(LB.results)}</a></nav><label class="vbox small">🔊 Giọng đọc <select class="vsel" aria-label="Chọn giọng đọc"></select></label></div></div>`;
+}
+
+/* home: one compact row per lesson, grouped by topic; stars = best score */
+function home(){
+  const s=overall(),got=LESSONS.reduce((a,l)=>a+stars(best(l.id)),0);
+  app.innerHTML=header()+`<div class="strip"><b>${esc(LB.power)}</b><span class="power" role="img" aria-label="${got}/${LESSONS.length*3} sao"><i style="width:${LESSONS.length?got/(LESSONS.length*3)*100:0}%"></i></span><span>${s.done}/${LESSONS.length} ${esc(LB.lesson.toLowerCase())}</span><span>⭐ ${got}/${LESSONS.length*3}</span><span>${s.streak} ngày liên tiếp</span></div>`+
+  (topics.map((t,ti)=>`<section class="grp g${ti%6}"><h2 class="unit">${esc(t)}</h2><div class="grid">${LESSONS.filter(l=>l.topic===t).map(l=>{const b=best(l.id),n=stars(b);return `
+    <a class="card lesson" href="#${slug(l.id)}"><span class="no">${LESSONS.indexOf(l)+1}</span><span class="pic" aria-hidden="true">${esc(l.cover||l.vocab?.[0]?.emoji||'')}</span>
+    <span class="t"><b>${esc(l.title)}</b><span class="muted small">${esc(l.title_vi||'')}</span></span>
+    ${b==null?`<span class="new">${esc(LB.new)}</span>`:`<span class="stars" aria-label="${n} sao">${'⭐'.repeat(n)}${'☆'.repeat(3-n)}</span>`}</a>`}).join('')}</div></section>`).join('')||'<p class="muted">Chưa có bài học nào.</p>');
+}
+
+/* ---------- exercise engine ---------- */
+function runQuiz(host,items,onDone){
+  let i=0,score=0;const wrong=[],right=[];const t0=Date.now();
+  const next=()=>{if(i>=items.length)return onDone({score,total:items.length,wrong,right,seconds:Math.round((Date.now()-t0)/1000)});show(items[i])};
+  function finish(ok,key,fb){
+    if(ok){score++;right.push(key)}else wrong.push(key);
+    const f=host.querySelector('.fb');f.className='fb '+(ok?'ok':'bad');f.textContent=fb;
+    const b=document.createElement('button');b.className='btn pri';b.style.marginTop='12px';b.textContent=i+1<items.length?'Câu tiếp →':'Xem kết quả';
+    b.onclick=()=>{i++;next()};host.querySelector('.ex').append(b);b.focus();
+  }
+  function show(it){
+    host.innerHTML=`<div class="prog"><span>Câu ${i+1}/${items.length}</span><span>Điểm: ${score}</span></div><div class="bar"><i style="width:${i/items.length*100}%"></i></div><div class="ex card"></div>`;
+    const ex=host.querySelector('.ex');const T=it.type;
+    const say=it.say?`<button class="say" data-say="${esc(it.say)}" aria-label="Nghe">▶ Nghe</button>`:'';
+    if(T==='mcq'||T==='listen'||(T==='fill'&&it.options)){
+      const q=T==='listen'?`Nghe và chọn đáp án đúng ${say}`:T==='fill'?esc(it.sentence).replace('___','<u> ? </u>'):`${esc(it.q)} ${say}`;
+      const opts=it.options.map((o,k)=>({o,k}));const order=it.keep_order?opts:shuffle(opts);
+      const ans=T==='fill'?it.options.indexOf(it.answer):it.answer;
+      ex.innerHTML=`<div class="q">${q}</div>${it.q_vi?`<p class="muted">${esc(it.q_vi)}</p>`:''}<div class="opts">${order.map(x=>`<button class="opt" data-k="${x.k}">${esc(x.o)}</button>`).join('')}</div><div class="fb"></div>`;
+      if(T==='listen')setTimeout(()=>speak(it.say),300);
+      ex.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const k=+b.dataset.k,ok=k===ans;ex.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===ans)x.classList.add('ok')});
+        if(!ok)b.classList.add('bad');const a=it.options[ans];speak(T==='fill'?it.sentence.replace('___',a):a);
+        finish(ok,it.key||a,ok?'Đúng rồi! 🎉':`Chưa đúng. Đáp án: ${a}`);
+      });
+    }else if(T==='fill'||T==='spell'){
+      const q=T==='fill'?esc(it.sentence).replace('___','<u> ? </u>'):`${it.prompt?`<span style="font-size:64px">${esc(it.prompt)}</span><br>`:''}Viết từ tiếng Anh ${say}`;
+      ex.innerHTML=`<div class="q">${q}</div>${it.hint?`<p class="muted">Gợi ý: ${esc(it.hint)}</p>`:''}<form class="row"><input class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu trả lời"><button class="btn pri">Kiểm tra</button></form><div class="fb"></div>`;
+      const inp=ex.querySelector('input');inp.focus();
+      ex.querySelector('form').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;
+        const acc=[it.answer,...(it.accept||[])].map(norm);const ok=acc.includes(norm(inp.value));inp.disabled=true;e.target.querySelector('button').disabled=true;
+        speak(T==='fill'?it.sentence.replace('___',it.answer):it.answer);finish(ok,it.key||it.answer,ok?'Chính xác! 🎉':`Chưa đúng. Đáp án: ${it.answer}`)};
+    }else if(T==='order'){
+      const words=it.sentence.replace(/\s+/g,' ').trim().split(' ');let picked=[];const pool=shuffle(words.map((w,k)=>({w,k})));
+      ex.innerHTML=`<div class="q">Sắp xếp thành câu đúng ${say}</div>${it.vi?`<p class="muted">${esc(it.vi)}</p>`:''}<div class="tray" aria-live="polite"></div><div class="row pool"></div><div class="row" style="margin-top:12px"><button class="btn undo">↺ Làm lại</button><button class="btn pri chk" disabled>Kiểm tra</button></div><div class="fb"></div>`;
+      const tray=ex.querySelector('.tray'),pl=ex.querySelector('.pool'),chk=ex.querySelector('.chk');
+      const draw=()=>{tray.innerHTML=picked.map(x=>`<span class="opt" style="min-height:44px">${esc(x.w)}</span>`).join('');
+        pl.innerHTML=pool.filter(x=>!picked.includes(x)).map(x=>`<button class="opt" data-k="${x.k}">${esc(x.w)}</button>`).join('');
+        pl.querySelectorAll('button').forEach(b=>b.onclick=()=>{picked.push(pool.find(x=>x.k==b.dataset.k));draw()});chk.disabled=picked.length!==words.length};
+      draw();ex.querySelector('.undo').onclick=()=>{picked=[];draw()};
+      chk.onclick=()=>{const ok=norm(picked.map(x=>x.w).join(' '))===norm(it.sentence);ex.querySelectorAll('button:not(.say)').forEach(b=>b.disabled=true);speak(it.sentence);finish(ok,it.key||it.sentence,ok?'Tuyệt vời! 🎉':`Câu đúng: ${it.sentence}`)};
+    }else if(T==='match'){
+      const L=it.pairs.map((p,k)=>({t:p[0],k})),R=shuffle(it.pairs.map((p,k)=>({t:p[1],k})));let sel=null,miss=0,got=0;
+      ex.innerHTML=`<div class="q">Nối từ với nghĩa đúng</div><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="col" style="display:grid;gap:10px">${L.map(x=>`<button class="opt l" data-k="${x.k}">${esc(x.t)}</button>`).join('')}</div><div style="display:grid;gap:10px">${R.map(x=>`<button class="opt r" data-k="${x.k}">${esc(x.t)}</button>`).join('')}</div></div><div class="fb"></div>`;
+      ex.querySelectorAll('.l').forEach(b=>b.onclick=()=>{ex.querySelectorAll('.l').forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');speak(b.textContent)});
+      ex.querySelectorAll('.r').forEach(b=>b.onclick=()=>{if(!sel)return;
+        if(sel.dataset.k===b.dataset.k){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;got++;
+          if(got===L.length)finish(miss===0,it.key||it.pairs.map(p=>p[0]).join(', '),miss===0?'Hoàn hảo! 🎉':`Xong! Nhầm ${miss} lần — cố gắng lần sau nhé.`)}
+        else{miss++;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}});
+    }else{ex.innerHTML=`<p class="muted">Dạng bài "${esc(T)}" chưa hỗ trợ.</p><div class="fb"></div>`;finish(true,'','')}
+    ex.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  }
+  next();
+}
+
+function resultCard(host,r,again){
+  const n=stars(r.percent),msg=n===3?'Thử thách hoàn thành xuất sắc! 🏆':n===2?'Giỏi lắm! Thêm chút nữa là 3 sao!':n===1?'Khá rồi! Làm lại để thêm sao nhé!':'Ôn lại thẻ từ rồi thử lại nhé! 💪';
+  host.innerHTML=`<div class="card result">${n>=2?mascot('cheer'):''}<div class="big">${n?'⭐'.repeat(n):'💪'}</div><h2>${msg}</h2><p>${r.percent}% · ${r.score}/${r.total} câu đúng · ${Math.max(1,Math.round(r.seconds/60))} phút</p>
+  ${r.wrong.length?`<p class="muted">Cần ôn: ${r.wrong.map(esc).join(' · ')}</p>`:''}<p class="small muted" id="sync">${r.synced?'Đã lưu và đồng bộ kết quả.':'Đã lưu kết quả trên thiết bị này.'}</p>
+  <div class="row" style="justify-content:center"><button class="btn again">Làm lại</button><a class="btn pri" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Về trang bài học</a></div></div>`;
+  host.querySelector('.again').onclick=again;
+}
+
+const stressHtml=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+const toks=s=>norm(String(s).replace(/\*/g,'')).split(' ').filter(w=>w&&w!=='-');
+function scoreSpeech(target,heard){const T=toks(target),H=toks(heard);let j=0;const hit=T.map(w=>{const k=H.indexOf(w,j);if(k>=0){j=k+1;return true}return false});
+  return{pct:T.length?Math.round(hit.filter(Boolean).length/T.length*100):0,html:T.map((w,i)=>`<span class="${hit[i]?'hit':'miss'}">${esc(w)}</span>`).join(' ')}}
+function micStart(cur,btn){if(!dict)return;if(dictCur){dict.stop().catch(()=>{});return}dictCur=cur;cur.btn=btn;
+  dict.start().catch(e=>{dictCur=null;if(cur.state)cur.state('idle');if(cur.err)cur.err(e&&e.code||'')})}
+const fkey=n=>String(n).toLowerCase().replace(/\.[a-z0-9]+$/,'').replace(/[^a-z0-9]/g,'');
+function audioHtml(l){return (l.audio||[]).map((b,bi)=>`<div class="card aud"><h3>${esc(b.title)}</h3>${b.note?`<p class="muted small">${esc(b.note)}</p>`:''}
+  <p class="small">Thư mục: <code>${esc(b.folder||'')}</code></p>
+  <div class="row"><label class="btn pri pick">📂 Chọn file trên máy<input type="file" accept="audio/*,.mp3,.m4a" multiple hidden></label>
+  <label class="small">Tốc độ <select class="spd"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option></select></label></div>
+  <p class="small msg" aria-live="polite"></p>
+  <ol>${(b.files||[]).map(f=>`<li data-f="${esc(fkey(f.file))}"><span><b>${esc(f.label||f.file)}</b><span class="muted small">${esc(f.file)}</span></span><audio controls preload="none" hidden></audio></li>`).join('')}</ol></div>`).join('')}
+function pronHtml(l){const p=l.pron;return `${p.book?`<p class="muted small">Luyện kèm sách: ${esc(p.book)}</p>`:''}<div class="pgrid">${(p.sounds||[]).map(x=>`<div class="card snd"><div class="sh"><span class="ipa">${esc(x.ipa)}</span><span class="kw">${esc(x.key||'')}</span></div><p class="small">${esc(x.tip||'')}</p>
+  ${x.pairs?.length?`<p class="lbl">Cặp dễ nhầm</p><div class="pairs">${x.pairs.map(pr=>`<span class="pr">${pr.map(w=>`<button class="say w" data-say="${esc(w)}">▶ ${esc(w)}</button>`).join('<span class="vs">–</span>')}</span>`).join('')}</div>`:''}
+  ${x.words?.length?`<p class="lbl">Từ luyện cùng âm</p><div class="pairs">${x.words.map(w=>`<button class="say w" data-say="${esc(w.replace(/\s*\(.*\)$/,''))}">▶ ${esc(w)}</button>`).join('')}</div>`:''}</div>`).join('')}</div>
+  ${p.stress?.length?`<div class="card" style="margin-top:12px"><p class="lbl" style="margin-top:0">Trọng âm từ – âm tiết IN HOA đọc to hơn, dài hơn, cao hơn</p><div class="pairs">${p.stress.map(x=>`<button class="say w" data-say="${esc(x.word)}">▶ <span class="stz2">${stressHtml(x.mark)}</span></button>`).join('')}</div></div>`:''}`}
+function listenHtml(l){const x=l.listen;return `<div class="card lis"><h3 style="margin-top:0">${esc(x.title)}</h3><p class="small">Thư mục trên máy: <code>${esc(x.folder)}</code></p>
+  ${x.summary_vi?`<h3>Nội dung bài nghe (tóm tắt)</h3><p>${esc(x.summary_vi)}</p>`:''}
+  <h3>Cách nghe</h3><ol>${(x.steps||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+  <h3>Từ mới trong bài nghe</h3><div class="scroll"><table class="vt"><thead><tr><th>Từ</th><th>Phát âm</th><th>Nghĩa</th><th class="n">Nghe</th></tr></thead><tbody>${(x.vocab||[]).map(v=>`<tr><td><b>${esc(v.word)}</b></td><td class="muted">${esc(v.ipa||'')}</td><td>${esc(v.vi)}</td><td class="n"><button class="say" data-say="${esc(v.word)}" aria-label="Nghe">▶</button></td></tr>`).join('')}</tbody></table></div>
+  ${x.phrases?.length?`<h3>Cụm diễn đạt khó</h3><div>${x.phrases.map(ph=>`<div class="ph"><button class="say" data-say="${esc(ph.en.replace(/\s*\(.*?\)/g,'').replace(/…/g,'').trim())}" aria-label="Nghe">▶</button><div><b>${esc(ph.en)}</b> – ${esc(ph.vi)}${ph.ex?`<div class="muted small">${esc(ph.ex)}</div>`:''}</div></div>`).join('')}</div>`:''}
+  <h3>Nghe xong, viết câu trả lời</h3><ol>${(x.questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+  <textarea class="txt lta" rows="5" aria-label="Câu trả lời" placeholder="Viết câu trả lời ngắn bằng tiếng Anh, mỗi câu một dòng."></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri savel">Lưu câu trả lời</button><span class="small lmsg" aria-live="polite"></span></div></div>`}
+function hwHtml(l){const h=l.homework;return `<div class="card hw"><h3 style="margin-top:0">${esc(h.title)}</h3><p>${esc(h.task||'')}</p>
+  <p class="muted small">⏱ ${esc(h.minutes||'1–2 phút')} · Thu âm bằng điện thoại (ứng dụng ghi âm), không nhìn giấy, rồi gửi giáo viên trước buổi sau. Luyện ở đây trước khi thu.</p>
+  <h3>Khung câu</h3><p class="muted small">▶ nghe mẫu · chữ IN HOA đậm màu là âm tiết nhấn<span class="mic-note"> · 🎤 nói thử: từ xanh là máy nghe ra, từ đỏ là máy chưa nghe ra</span></p>
+  <div>${(h.frame||[]).map((x,k)=>`<div class="fl"><div><div>${esc(x.en)}</div>${x.stress?`<div class="stl">${stressHtml(x.stress)}</div>`:''}${x.vi?`<div class="tr">${esc(x.vi)}</div>`:''}<div class="fbk small"></div></div>
+    <div class="row" style="align-self:start"><button class="say" data-say="${esc(x.en.replace(/…/g,''))}" aria-label="Nghe mẫu">▶</button><button class="say mic" data-k="${k}" aria-label="Nói thử">🎤</button></div></div>`).join('')}</div>
+  <h3>Bài nói của chị</h3><textarea class="txt hwt" rows="5" aria-label="Bài nói" placeholder="Ghi lại những gì chị nói: gõ, hoặc bấm Đọc chính tả rồi nói."></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn mic dictfree">🎤 Đọc chính tả</button><span class="small muted wc">0 từ</span></div>
+  ${(h.checklist||[]).length?'<h3>Tự kiểm tra trước khi nộp</h3>':''}${(h.checklist||[]).map((c,i)=>`<label class="ck"><input type="checkbox" value="${i}"><span>${esc(c)}</span></label>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn pri savehw">Lưu bài nói</button><span class="small hwmsg" aria-live="polite"></span></div>
+  <p class="hwlog small muted"></p></div>`}
+function lesson(l){
+  const idx=LESSONS.indexOf(l),prev=LESSONS[idx-1],next=LESSONS[idx+1];
+  const V=l.vocab||[];let c=0,flip=false,sn=0;const H2=t=>`<h2>${++sn}. ${t}</h2>`;
+  app.innerHTML=header()+`<p class="tag">${esc(LB.lesson)} ${LESSONS.indexOf(l)+1} · ${esc(l.topic)}</p>
+  <h1 style="margin-top:8px">${esc(l.title)}</h1><p class="muted">${esc(l.title_vi||'')}</p>
+  ${l.goals?.length?`<div class="card"><b>Mục tiêu:</b><ul style="margin:6px 0 0">${l.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}
+  ${l.pron?`<section class="sec">${H2('Phát âm')}${pronHtml(l)}</section>`:''}
+  ${V.length?`<section class="sec">${H2('Từ mới trong bài nói')}<p class="muted small">Chạm thẻ để lật · ▶ để nghe</p>
+    <div class="card flash" tabindex="0" role="button" aria-label="Thẻ từ"></div><div class="dots"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn fprev">← Trước</button><button class="say fsay" aria-label="Nghe từ">▶ Nghe</button><button class="btn fnext">Sau →</button></div></section>`:''}
+  ${(l.audio||[]).length?`<section class="sec">${H2('Nghe audio gốc (giọng người thật)')}<p class="muted small">File chỉ phát trên máy của chị, không tải lên mạng. Bấm “Chọn file trên máy”, mở đúng thư mục, chọn các file trong danh sách (giữ Ctrl/Cmd để chọn nhiều).</p>${audioHtml(l)}</section>`:''}
+  ${l.text?.lines?.length?`<section class="sec">${H2('Bài đọc mẫu'+(l.text.title?': '+esc(l.text.title):''))}
+    <div class="row" style="margin-bottom:8px"><button class="btn playall">▶ Nghe cả bài</button><button class="btn tgl">Ẩn/hiện tiếng Việt</button></div>
+    <div class="card text">${l.text.lines.map((x,k)=>`<div class="line${x.who?'':' nw'}">${x.who?`<span class="who">${esc(x.who)}</span>`:''}<div><div>${esc(x.en)}</div>${x.stress?`<div class="stl">${stressHtml(x.stress)}</div>`:''}<div class="tr">${esc(x.vi||'')}</div></div><button class="say" data-k="${k}" aria-label="Nghe câu">▶</button></div>`).join('')}</div></section>`:''}
+  ${l.grammar?`<section class="sec" style="margin-top:-8px"><h3>Mẫu câu</h3><div class="grammar"><h3>${esc(l.grammar.pattern)}</h3><p>${esc(l.grammar.note_vi||'')}</p>${(l.grammar.examples||[]).map(e=>`<p class="exl"><button class="say" data-say="${esc(e)}" aria-label="Nghe">▶</button><span>${esc(e)}</span></p>`).join('')}</div></section>`:''}
+  <section class="sec">${H2(esc(LB.challenge))}<div id="quiz"><div class="card"><p>${(l.exercises||[]).length} câu. Kết quả được lưu tự động sau khi làm xong.</p><button class="btn pri start">${esc(LB.start)}</button></div></div></section>
+  ${l.listen?`<section class="sec">${H2('Bài nghe Effortless English')}${listenHtml(l)}</section>`:''}
+  ${l.homework?`<section class="sec">${H2('Bài về nhà luyện nói')}${hwHtml(l)}</section>`:''}
+  <div class="row" style="justify-content:space-between">${prev?`<a href="#${slug(prev.id)}">← ${esc(prev.title)}</a>`:'<span></span>'}${next?`<a href="#${slug(next.id)}">${esc(next.title)} →</a>`:''}</div>`;
+  const fl=app.querySelector('.flash');
+  const drawCard=()=>{const v=V[c];fl.innerHTML=flip?`<div><div class="w">${esc(v.word)}</div><div class="vi">${esc(v.vi)}</div>${v.example?`<p>${esc(v.example)}<br><span class="muted small">${esc(v.example_vi||'')}</span></p>`:''}</div>`
+    :`<div><div class="pic" aria-hidden="true">${esc(v.emoji||'')}</div><div class="w">${esc(v.word)}</div>${v.ipa&&!LEARNER.kid_mode?`<div class="muted">${esc(v.ipa)}</div>`:''}${v.stress?`<div class="stz">${stressHtml(v.stress)}</div>`:''}</div>`;
+    app.querySelector('.dots').innerHTML=V.map((_,k)=>`<i class="${k===c?'on':''}"></i>`).join('')};
+  if(fl){drawCard();fl.onclick=()=>{flip=!flip;drawCard();if(flip&&V[c].example)speak(V[c].example)};fl.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl.click()}if(e.key==='ArrowRight')app.querySelector('.fnext').click();if(e.key==='ArrowLeft')app.querySelector('.fprev').click()};
+    app.querySelector('.fnext').onclick=()=>{c=(c+1)%V.length;flip=false;drawCard();speak(V[c].word)};
+    app.querySelector('.fprev').onclick=()=>{c=(c-1+V.length)%V.length;flip=false;drawCard();speak(V[c].word)};
+    app.querySelector('.fsay').onclick=()=>speak(V[c].word)}
+  app.querySelectorAll('.text .say').forEach(b=>b.onclick=()=>speak(l.text.lines[+b.dataset.k].en));
+  app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  const pa=app.querySelector('.playall');if(pa)pa.onclick=()=>speak(l.text.lines.map(x=>x.en).join(' '));
+  const tg=app.querySelector('.tgl');if(tg)tg.onclick=()=>app.querySelector('.text').classList.toggle('hide-vi');
+  const quiz=$('#quiz');
+  const start=()=>runQuiz(quiz,l.exercises||[],async r=>{
+    const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:stamp(),date:today(),learner:LEARNER.name||'',lesson_id:l.id,lesson_title:l.title,topic:l.topic,level:l.level||'',mode:'lesson',
+      score:r.score,total:r.total,percent:r.total?Math.round(r.score/r.total*100):0,seconds:r.seconds,attempt:lessonRuns(l.id).length+1,wrong:r.wrong,right:r.right};
+    await record(rec);resultCard(quiz,rec,start)});
+  quiz.querySelector('.start').onclick=start;
+  app.querySelectorAll('.aud').forEach(box=>{const inp=box.querySelector('input[type=file]'),sp=box.querySelector('.spd'),msg=box.querySelector('.msg');
+    inp.onchange=()=>{let n=0,miss=0;for(const f of inp.files){const li=box.querySelector(`li[data-f="${fkey(f.name)}"]`);
+      if(!li){miss++;continue}const a=li.querySelector('audio');if(a.dataset.u)URL.revokeObjectURL(a.dataset.u);const u=URL.createObjectURL(f);a.src=u;a.dataset.u=u;a.hidden=false;a.playbackRate=+sp.value;n++}
+      msg.textContent=n?`Đã mở ${n} file${miss?` (bỏ qua ${miss} file không có trong danh sách)`:''}. Bấm ▶ trên từng file để nghe.`:'Không có file nào trùng tên trong danh sách. Hãy mở đúng thư mục ghi ở trên.';inp.value=''};
+    sp.onchange=()=>box.querySelectorAll('audio').forEach(a=>a.playbackRate=+sp.value);
+    box.querySelectorAll('audio').forEach(a=>a.onplay=()=>{a.playbackRate=+sp.value;app.querySelectorAll('audio').forEach(o=>{if(o!==a)o.pause()})})});
+  const lis=app.querySelector('.lis');
+  if(lis){const ta=lis.querySelector('.lta'),lm=lis.querySelector('.lmsg');const mine=HW.filter(r=>r.lesson_id===l.id&&r.kind==='listen');if(mine.length)ta.value=mine[mine.length-1].text||'';
+    lis.querySelector('.savel').onclick=async()=>{const txt=ta.value.trim();if(!txt){lm.textContent='Hãy viết câu trả lời trước khi lưu.';return}
+      const rec={id:'ls'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind:'listen',ts:stamp(),date:today(),learner:LEARNER.name||'',lesson_id:l.id,lesson_title:l.title,task:'Bài nghe: '+l.listen.title,text:txt,words:toks(txt).length,checks:[],checks_total:0};
+      await saveHw(rec);lm.textContent=rec.synced?'Đã lưu và đồng bộ.':'Đã lưu trên thiết bị này.'}}
+  const hw=app.querySelector('.hw');
+  if(hw){const h=l.homework,ta=hw.querySelector('.hwt'),wc=hw.querySelector('.wc'),hm=hw.querySelector('.hwmsg');const upd=()=>wc.textContent=toks(ta.value).length+' từ';ta.oninput=upd;
+    hw.querySelectorAll('.fl .mic').forEach(b=>b.onclick=()=>{const x=h.frame[+b.dataset.k],fb=b.closest('.fl').querySelector('.fbk');let buf='';
+      micStart({partial:t=>fb.textContent='Đang nghe: '+t,final:t=>{buf+=' '+t},state:s=>b.textContent=s==='listening'?'⏹':'🎤',
+        done:()=>{if(!buf.trim()){fb.textContent='Máy chưa nghe được. Thử lại, nói chậm và rõ hơn.';return}const r=scoreSpeech(x.en.replace(/…/g,''),buf);
+          fb.innerHTML=`<b>${r.pct}%</b> · ${r.html}<br><span class="muted">Máy nghe được: “${esc(buf.trim())}”</span>`},
+        err:m=>fb.textContent=m==='not_granted'?'Chưa cho phép dùng micro.':'Không bật được micro ở đây.'},b)});
+    const df=hw.querySelector('.dictfree');df.onclick=()=>micStart({final:t=>{ta.value=(ta.value+' '+t).trim();upd()},state:s=>df.textContent=s==='listening'?'⏹ Dừng':'🎤 Đọc chính tả',err:()=>{hm.textContent='Không bật được micro ở đây, chị gõ lại bài nói nhé.'}},df);
+    const drawLog=()=>{const mine=HW.filter(r=>r.lesson_id===l.id);hw.querySelector('.hwlog').textContent=mine.length?'Đã lưu: '+mine.slice(-3).reverse().map(r=>`${r.ts} (${r.words} từ, tự kiểm ${(r.checks||[]).length}/${r.checks_total})`).join(' · '):''};
+    hw.querySelector('.savehw').onclick=async()=>{const txt=ta.value.trim(),checks=[...hw.querySelectorAll('.ck input:checked')].map(i=>h.checklist[+i.value]);
+      if(!txt&&!checks.length){hm.textContent='Hãy ghi lại bài nói hoặc tích phần tự kiểm tra trước khi lưu.';return}
+      const rec={id:'hw'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),ts:stamp(),date:today(),learner:LEARNER.name||'',lesson_id:l.id,lesson_title:l.title,task:h.title,text:txt,words:toks(txt).length,checks,checks_total:(h.checklist||[]).length};
+      await saveHw(rec);hm.textContent=rec.synced?'Đã lưu và đồng bộ.':'Đã lưu trên thiết bị này.';drawLog()};
+    drawLog()}
+}
+
+/* ---------- review: weak words first, then random vocab ---------- */
+function review(){
+  const all=LESSONS.filter(l=>l.review!==false).flatMap(l=>(l.vocab||[]).map(v=>({...v,lesson:l})));
+  const weak=weakWords().map(([w])=>all.find(v=>norm(v.word)===norm(w))).filter(Boolean);
+  const pool=[...new Map([...weak,...shuffle(all)].map(v=>[norm(v.word),v])).values()].slice(0,LEARNER.review_size||10);
+  app.innerHTML=header()+`<h1>Ôn tập</h1><p class="muted">${weak.length?`Ưu tiên ${weak.length} từ bạn hay sai, sau đó trộn ngẫu nhiên.`:'Trộn ngẫu nhiên từ vựng các bài đã có.'}</p><div id="quiz"></div>`;
+  if(pool.length<2){$('#quiz').innerHTML='<p class="muted">Cần ít nhất 2 từ vựng để ôn tập.</p>';return}
+  const items=pool.map((v,k)=>{const others=shuffle(all.filter(o=>norm(o.word)!==norm(v.word))).slice(0,3);
+    const mode=k%3;if(mode===0)return{type:'listen',say:v.word,options:shuffle([v.word,...others.map(o=>o.word)]),answer:0,key:v.word,fix:true};
+    if(mode===1)return{type:'mcq',q:`"${v.vi}" là từ nào?`,options:[v.word,...others.map(o=>o.word)],answer:0,key:v.word};
+    return{type:'spell',prompt:v.emoji||'',say:v.word,answer:v.word,hint:v.vi,key:v.word}});
+  items.forEach(it=>{if(it.fix){it.answer=it.options.indexOf(it.say)}});
+  const start=()=>runQuiz($('#quiz'),items,async r=>{
+    const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:stamp(),date:today(),learner:LEARNER.name||'',lesson_id:'ON-TAP',lesson_title:'Ôn tập tổng hợp',topic:'Ôn tập',level:'',mode:'review',
+      score:r.score,total:r.total,percent:Math.round(r.score/r.total*100),seconds:r.seconds,attempt:RESULTS.filter(x=>x.mode==='review').length+1,wrong:r.wrong,right:r.right};
+    await record(rec);resultCard($('#quiz'),rec,review)});
+  start();
+}
+
+/* ---------- results + Excel ---------- */
+const COLS=[['ts','Thời gian'],['learner','Người học'],['lesson_id','Mã bài'],['lesson_title','Tên bài'],['topic','Chủ đề'],['mode','Loại'],['attempt','Lần'],['score','Đúng'],['total','Tổng câu'],['percent','Điểm %'],['seconds','Thời gian (giây)'],['wrong','Từ/câu sai'],['id','Mã lượt']];
+const rowOf=r=>COLS.map(([k])=>Array.isArray(r[k])?r[k].join('; '):r[k]??'');
+function results(){
+  const s=overall(),w=weakWords();
+  app.innerHTML=header()+`<h1>Kết quả học tập</h1>
+  <div class="stats"><div class="card stat"><b>${RESULTS.length}</b>lượt làm bài</div><div class="card stat"><b>${s.avg}%</b>điểm trung bình</div><div class="card stat"><b>${s.done}/${LESSONS.length}</b>bài đã học</div><div class="card stat"><b>${s.mins}</b>phút</div></div>
+  <div class="row" style="margin-bottom:8px"><button class="btn pri xl">Tải file Excel</button><button class="btn cp">Sao chép bảng (dán vào Excel)</button>
+  ${/^https:\/\//.test(LEARNER.sheet_url||'')?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(LEARNER.sheet_url)}" target="_blank" rel="noopener">Mở bảng Excel online</a>`:''}</div>
+  <p class="small muted" id="sync">${esc(syncNote||'Kết quả lưu trên thiết bị này.')}</p><p class="small fbx" aria-live="polite"></p>
+  ${w.length?`<h2>Từ cần ôn</h2><p>${w.slice(0,20).map(([x,n])=>`<span class="tag" style="margin:0 6px 6px 0">${esc(x)} ×${n}</span>`).join('')}</p>`:''}
+  ${HW.length?`<h2>Bài nói và bài nghe đã lưu</h2><div class="scroll"><table><thead><tr><th>Thời gian</th><th>Buổi</th><th class="n">Số từ</th><th>Loại</th><th>Nội dung</th></tr></thead><tbody>
+  ${[...HW].reverse().slice(0,30).map(r=>`<tr><td class="n" style="text-align:left">${esc(r.ts)}</td><td>${esc(r.lesson_title)}</td><td class="n">${esc(r.words)}</td><td>${r.kind==='listen'?'Bài nghe':'Bài nói'}</td><td class="small">${esc(String(r.text||'').slice(0,160))}</td></tr>`).join('')}</tbody></table></div>`:''}
+  <h2>Theo bài</h2><div class="scroll"><table><thead><tr><th>Bài</th><th>Chủ đề</th><th class="n">Số lần</th><th class="n">Cao nhất</th><th class="n">Gần nhất</th></tr></thead><tbody>
+  ${LESSONS.map(l=>{const r=lessonRuns(l.id);return `<tr><td>${esc(l.id)} · ${esc(l.title)}</td><td>${esc(l.topic)}</td><td class="n">${r.length}</td><td class="n">${r.length?best(l.id)+'%':'–'}</td><td class="n">${r.length?esc(r[r.length-1].date):'–'}</td></tr>`}).join('')}</tbody></table></div>
+  <h2 style="margin-top:24px">Nhật ký</h2><div class="scroll"><table><thead><tr><th>Thời gian</th><th>Bài</th><th class="n">Điểm</th><th>Sai</th></tr></thead><tbody>
+  ${[...RESULTS].reverse().slice(0,50).map(r=>`<tr><td class="n" style="text-align:left">${esc(r.ts)}</td><td>${esc(r.lesson_title)}</td><td class="n">${r.percent}%</td><td class="small">${esc((r.wrong||[]).join('; '))}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Chưa có lượt làm bài nào.</td></tr>'}</tbody></table></div>`;
+  const fb=t=>app.querySelector('.fbx').textContent=t;
+  app.querySelector('.cp').onclick=async()=>{const tsv=[COLS.map(c=>c[1]),...RESULTS.map(rowOf)].map(r=>r.map(v=>String(v).replace(/\t|\n/g,' ')).join('\t')).join('\n');
+    try{await navigator.clipboard.writeText(tsv);fb('Đã sao chép. Mở Excel và nhấn Ctrl+V.')}catch(e){fb('Trình duyệt chặn sao chép.')}};
+  app.querySelector('.xl').onclick=exportXlsx;
+  async function exportXlsx(){
+    if(!RESULTS.length)return fb('Chưa có dữ liệu để xuất.');
+    fb('Đang tạo file…');
+    try{if(!window.XLSX)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)})}catch(e){return fb('Không tải được thư viện Excel. Hãy dùng nút Sao chép bảng.')}
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS.map(c=>c[1]),...RESULTS.map(rowOf)]),'Nhật ký');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Mã bài','Tên bài','Chủ đề','Số lần','Cao nhất %','TB %','Gần nhất'],...LESSONS.map(l=>{const r=lessonRuns(l.id);return[l.id,l.title,l.topic,r.length,r.length?best(l.id):'',r.length?Math.round(r.reduce((a,x)=>a+x.percent,0)/r.length):'',r.length?r[r.length-1].date:'']})]),'Theo bài');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Từ/câu','Số lần sai'],...w]),'Từ cần ôn');
+    const name=`KetQua_${(LEARNER.name||'hoc-vien').replace(/[^\p{L}\p{N} _-]/gu,'')}_${today()}.xlsx`;
+    const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    if(downloads){try{await downloads.save({filename:name,data:new Blob([buf])});fb('Đã tải file Excel.')}catch(e){fb(e&&e.code==='declined'?'Đã huỷ tải.':'Không tải được ở đây. Hãy dùng nút Sao chép bảng.')}}
+    else{try{XLSX.writeFile(wb,name);fb('Đã tải file Excel.')}catch(e){fb('Không tải được ở đây. Hãy dùng nút Sao chép bảng.')}}
+  }
+}
+
+route();
+}
+</script>
+<style id="growth-modern-design">
+/* Growth English – contemporary adult learning interface. Presentation only. */
+:root{--bg:light-dark(#f4f8ff,#111b2b);--paper:light-dark(#fff,#1b293b);--ink:light-dark(#172b46,#edf5ff);--mute:light-dark(#526681,#aebed2);--line:light-dark(#dce6f2,#34455d);--red:light-dark(#087f75,#60dacc);--sky:light-dark(#285dcc,#91b8ff);--ok:light-dark(#087c57,#70e2ae);--okbg:light-dark(#e3f8ee,#163c32);--badbg:light-dark(#fff0ee,#492b31);--soft:light-dark(#edf4ff,#243650);--amber:light-dark(#a45109,#ffc379);--shadow:0 8px 28px rgba(35,68,112,.08);--uc:var(--red)}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(ellipse at 10% 0%,light-dark(#dff7f3,#193536),transparent 40%),radial-gradient(ellipse at 95% 8%,light-dark(#e3eaff,#232d50),transparent 38%),var(--bg);background-attachment:fixed;overflow-wrap:anywhere}
+.wrap{max-width:1220px;padding:32px clamp(16px,4vw,48px) 72px}
+h1,h2,h3,.big,.flash .w,.stat b,.no{font-family:'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-.035em;font-weight:700;line-height:1.3}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:clamp(21px,2.8vw,28px)}h3{font-size:19px}p{margin:0 0 14px}a{text-underline-offset:4px}
+.top{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#103c66 0%,#145e83 52%,#087f75 100%);border:0;border-radius:26px;padding:26px 28px;margin-bottom:24px;box-shadow:0 12px 32px #123f6326;color:#fff;align-items:center;gap:24px}
+.top::before,.top::after{content:'';position:absolute;z-index:-1;border:1px solid #ffffff25;border-radius:50%;width:340px;height:340px;right:-90px;top:-220px;pointer-events:none}.top::after{right:-130px;top:-185px;width:440px;height:440px}
+.brand{gap:18px;flex:1 1 440px}.brand>div{flex:1}.top h1{color:white;font-size:clamp(28px,4vw,44px);margin:0 0 8px;letter-spacing:-.045em}.top .muted{color:#e5f3ff;font-size:14px;line-height:1.7}.top .goal{color:#fff0b6;font-weight:500}.top .mascot{width:78px;height:78px;background:#ffffffeb;border-radius:22px;padding:7px;box-shadow:0 5px 15px #102d4c24}.navbox{gap:12px;justify-items:end}.nav{gap:5px;background:#ffffff18;border:1px solid #ffffff32;border-radius:14px;padding:5px}.nav a{color:#fff;text-transform:none;letter-spacing:0;font-size:13px;padding:6px 12px;min-height:38px;border:0;border-radius:9px;white-space:nowrap}.nav a:hover,.nav a:focus-visible{background:#ffffff24;border:0}.vbox{color:#e5f3ff;font-size:12px}.vbox select{border:1px solid #ffffff50;background:var(--paper);border-radius:9px;min-height:36px;max-width:230px}
+.strip{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 22px;gap:10px 22px;box-shadow:var(--shadow);font-size:14px;margin:0 0 30px}.strip b{font-family:inherit;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}.power{height:12px;border-radius:20px;background:var(--soft)}.power i,.bar i{background:linear-gradient(90deg,#3878e8,#13b59a);border-radius:20px;transition:width .3s}
+.grp{margin:28px 0 34px}.g0{--uc:light-dark(#285dcc,#94baff)}.g1{--uc:light-dark(#087f75,#60dacc)}.g2{--uc:light-dark(#ac6112,#ffc379)}.g3{--uc:light-dark(#7954c8,#c5a9ff)}.g4{--uc:light-dark(#bd4c72,#ffa7bf)}.g5{--uc:light-dark(#157c9f,#7bddff)}
+.unit{border:0;margin:0 0 14px;padding:0;display:flex;align-items:center;gap:10px;color:var(--ink);text-transform:none;letter-spacing:-.02em;font-size:21px;font-family:inherit}.unit::before{content:'';height:23px;width:5px;background:var(--uc);border-radius:8px;flex:none}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--paper);box-shadow:var(--shadow)}
+.lesson{position:relative;overflow:hidden;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:22px 18px 20px;border:1px solid var(--line);border-top:4px solid var(--uc);min-height:128px;transition:transform .2s,box-shadow .2s,border-color .2s}.lesson .no{position:absolute;top:8px;right:12px;font:600 11px/1.3 'Be Vietnam Pro',sans-serif;color:var(--mute);min-width:0;opacity:.85}.lesson .pic{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:color-mix(in srgb,var(--uc) 11%,var(--paper));font-size:28px}.lesson .t b{font-family:inherit;font-size:18px;line-height:1.35;letter-spacing:-.03em}.lesson .t .small{font-size:13px;line-height:1.55;margin-top:5px}.lesson .new{align-self:end;background:color-mix(in srgb,var(--uc) 12%,var(--paper));color:var(--uc);font-size:10px;letter-spacing:.03em;border-radius:7px;padding:4px 8px}.lesson:hover{transform:translateY(-4px);border-color:var(--uc);box-shadow:0 13px 30px #264a7820}.stars{white-space:normal;text-align:right;font-size:12px}.tag{background:var(--soft);border:0;color:var(--sky);text-transform:none;letter-spacing:0;font-size:13px;padding:6px 12px;border-radius:9px}
+.btn,.say,.opt{transition:background .15s,box-shadow .15s,transform .15s;border-radius:11px}.btn{border:1px solid var(--line);background:var(--paper);font-weight:600;padding:10px 17px;color:var(--ink)}.btn:hover:not(:disabled){background:var(--soft);border-color:var(--sky)}.btn.pri{background:#087f75;color:white;border-color:#087f75;box-shadow:0 4px 10px #087f7525}.btn.pri:hover:not(:disabled){background:#06695f;border-color:#06695f}.say{background:var(--soft);color:var(--sky);padding:8px 12px}.say:hover{background:color-mix(in srgb,var(--sky) 16%,var(--paper))}.btn:active,.say:active,.opt:active{transform:translateY(1px)}:is(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.sec{margin:34px 0}.sec>h2{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.sec>h2::before{content:'';flex:none;width:5px;height:27px;border-radius:5px;background:linear-gradient(#3274df,#13b59a)}.pgrid{gap:16px}.snd .ipa{font-family:Georgia,serif;color:var(--red);font-size:38px}.snd .kw{font-size:20px}.lbl{font-size:13px;letter-spacing:.01em}.pairs{gap:7px}.pr{background:var(--soft);border-radius:10px;padding:4px}.pr .say{background:var(--paper)}.stz b,.stl b,.stz2 b{color:var(--red)}.stl{font-size:14px}.flash{min-height:310px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--red) 10%,var(--paper)),var(--paper) 65%);box-shadow:var(--shadow);padding:30px}.flash .pic{font-size:75px;margin-bottom:14px}.flash .w{font-size:clamp(32px,5vw,48px);color:var(--ink);overflow-wrap:anywhere}.flash .vi{color:var(--red);font-size:24px}.dots{margin-top:16px;gap:8px}.dots i{height:8px;width:8px}.dots i.on{width:24px;border-radius:8px;background:var(--red)}.line,.fl,.ph,.aud li{padding:14px 0;border-bottom:1px solid var(--line)}.line:last-child,.fl:last-child,.ph:last-child,.aud li:last-child{border-bottom:0}.line>div>div:first-child,.fl>div>div:first-child{font-weight:600}.tr{font-size:14px;color:var(--mute)}.grammar{padding:22px;border-radius:16px;border:1px solid var(--line);border-left:5px solid var(--sky);background:var(--soft)}.grammar .exl{margin:12px 0}.bar{height:10px;background:var(--line)}.prog{font-size:14px;color:var(--mute)}.opt{border:1.5px solid var(--line);min-height:56px;padding:12px 16px;font-size:16px}.opt:hover:not(:disabled){background:var(--soft)}.opt.bad{color:light-dark(#a62929,#ffb3b3);border-color:light-dark(#c74343,#ff9393);background:var(--badbg)}.fb.bad{color:light-dark(#a62929,#ffb3b3)}.txt{border:1.5px solid var(--line);border-radius:12px;padding:12px 15px}.tray{background:var(--soft);border-color:var(--line)}.big{color:var(--red)}.stat{padding:22px}.stat b{font-size:34px;color:var(--sky);margin-bottom:5px}.stat:nth-child(2n) b{color:var(--red)}.scroll{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:12px 0 26px;box-shadow:var(--shadow)}table{font-size:14px;line-height:1.6}table th{font-family:inherit;background:var(--soft);color:var(--sky);font-weight:600}th,td{padding:12px 14px}tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 35%,var(--paper))}tbody tr:last-child td{border-bottom:0}.ck input{accent-color:var(--red)}.aud select{border-radius:10px}.hw,.lis{padding:24px}.hw textarea,.lis textarea{background:var(--bg)}
+@media(max-width:800px){.top{padding:20px;gap:16px}.navbox{width:100%;justify-items:start}.nav{max-width:100%}.brand{flex-basis:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}}
+@media(max-width:480px){.wrap{padding:14px 12px 45px}.top{border-radius:20px;padding:17px 14px}.brand{gap:12px}.top .mascot{width:54px;height:54px;border-radius:15px;padding:4px}.top h1{font-size:27px}.top .muted{font-size:12px}.nav{width:100%;justify-content:space-between;gap:2px}.nav a{font-size:12px;padding:6px 8px}.vbox select{max-width:180px}.strip{padding:14px;gap:8px 12px}.power{flex-basis:100px}.card{padding:16px}.lesson{padding:20px 14px 16px;min-height:110px;grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.lesson .pic{width:44px;height:44px;font-size:25px}.lesson .t b{font-size:16px}.flash{min-height:250px;padding:20px}.sec{margin:26px 0}.sec>h2{font-size:21px}.grammar{padding:16px}.line,.fl{gap:8px}.say{min-width:44px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:28px}.scroll table{min-width:520px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+</style>
+</body>
+</html>
